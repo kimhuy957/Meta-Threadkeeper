@@ -1,0 +1,42 @@
+# ===================================================================
+#  KHÔNG BAO GIỜ đưa dữ liệu Facebook thật hay kho kết quả lên git.
+#  Chỉ demo/data (dữ liệu giả lập) được phép commit.
+# ===================================================================
+
+# Kho kết quả (chứa toàn bộ tin nhắn đã chuẩn hoá)
+vault/
+vault_*/
+demo/vault/
+exports/
+
+# Dữ liệu Facebook thật nếu lỡ giải nén vào thư mục repo (chỉ ở gốc repo)
+/facebook-*/
+/your_facebook_activity/
+/personal_information/
+/connections/
+/logged_information/
+/security_and_login_information/
+/ads_information/
+/apps_and_websites_off_of_facebook/
+/preferences/
+/messages/
+/media/
+/New folder/
+*.zip
+
+# Báo cáo kiểm tra (có tên người, số liệu thật)
+kiem_tra*.json
+bao_cao*.json
+check_*.json
+
+# Python / hệ điều hành / editor
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/

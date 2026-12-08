@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fbvault.thread/1.0.0",
+  "title": "Một cuộc trò chuyện Messenger đã chuẩn hoá",
+  "type": "object",
+  "required": ["schema", "thread_id", "kind", "title", "participants", "messages"],
+  "properties": {
+    "schema": {"type": "string", "pattern": "^fbvault\\.thread/"},
+    "thread_id": {"type": "string", "description": "<kind>/<thư mục gốc>, ví dụ inbox/abc_123"},
+    "kind": {"enum": ["inbox", "archived_threads", "e2ee_cutover", "e2ee_cutover_archived",
+                      "e2ee_cutover_filtered", "filtered_threads", "message_requests",
+                      "e2ee_storage"]},
+    "title": {"type": "string"},
+    "participants": {"type": "array", "items": {"type": "string"}},
+    "is_group": {"type": "boolean"},
+    "is_still_participant": {"type": ["boolean", "null"]},
+    "image": {"type": ["string", "null"], "description": "uri ảnh đại diện nhóm (xem media/index.ndjson)"},
+    "message_count": {"type": "integer"},
+    "sent": {"type": "integer", "description": "số tin do chủ tài khoản gửi"},
+    "first": {"type": ["string", "null"], "format": "date-time"},
+    "last": {"type": ["string", "null"], "format": "date-time"},
+    "media_count": {"type": "integer"},
+    "path": {"type": "string"},
+    "e2ee_messages": {"type": "integer", "description": "số tin lấy từ bản lưu trữ mã hoá đầu-cuối (chỉ có khi cuộc trò chuyện có file mã hoá)"},
+    "segments": {
+      "type": "array",
+      "description": "Các PHẦN đọc riêng, theo thứ tự trong messages: tin thường (export) và tin mã hoá (e2ee_storage) không trộn theo giờ; phần có tin đầu sớm hơn đứng trước. Mỗi phần tăng dần theo thời gian.",
+      "items": {
+        "type": "object",
+        "required": ["origin", "start", "count"],
+        "properties": {
+          "origin": {"enum": ["export", "e2ee_storage"]},
+          "label": {"type": "string"},
+          "start": {"type": "integer", "description": "vị trí tin đầu tiên của phần trong messages"},
+          "count": {"type": "integer"},
+          "sent": {"type": "integer"},
+          "first": {"type": ["string", "null"], "format": "date-time"},
+          "last": {"type": ["string", "null"], "format": "date-time"}
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "files": {"type": "array", "items": {"type": "string"}, "description": "phần/đường dẫn file gốc"},
+        "meta": {"type": "object", "description": "các trường metadata gốc khác, giữ nguyên"}
+      }
+    },
+    "messages": {"type": "array", "description": "nối theo segments (nếu có), mỗi phần tăng dần theo thời gian; không có segments thì tăng dần toàn bộ", "items": {"$ref": "#/$defs/message"}}
+  },
+  "$defs": {
+    "message": {
+      "type": "object",
+      "required": ["id", "ts", "sender", "from_me", "type"],
+      "properties": {
+        "id": {"type": "string", "description": "sha1(ts|sender|text|số media|sticker)[:16] — khoá chống trùng, ổn định giữa các lần sao lưu"},
+        "ts": {"type": "integer", "description": "epoch mili-giây (UTC)"},
+        "time": {"type": "string", "format": "date-time", "description": "giờ địa phương, có offset"},
+        "sender": {"type": ["string", "null"]},
+        "from_me": {"type": "boolean"},
+        "type": {"enum": ["text", "photo", "video", "audio", "gif", "file", "sticker", "share", "call", "unsent", "other"]},
+        "text": {"type": "string"},
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "uri"],
+            "properties": {
+              "kind": {"enum": ["photo", "video", "audio", "gif", "file"]},
+              "uri": {"type": "string"},
+              "ts": {"type": ["integer", "null"]}
+            }
+          }
+        },
+        "sticker": {"type": "string"},
+        "share": {"type": "object"},
+        "reactions": {
+          "type": "array",
+          "items": {"type": "object", "properties": {"emoji": {"type": "string"}, "actor": {"type": "string"}, "ts": {"type": ["integer", "null"]}}}
+        },
+        "call_duration": {"type": "integer"},
+        "unsent": {"type": "boolean"},
+        "origin": {"enum": ["e2ee_storage"], "description": "chỉ có ở tin lấy từ bản lưu trữ mã hoá đầu-cuối"},
+        "extra": {"type": "object", "description": "mọi trường gốc chưa được chuẩn hoá — không bao giờ bị bỏ"}
+      }
+    }
+  }
+}

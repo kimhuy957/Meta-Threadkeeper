@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang chủ — Kho sao lưu Facebook</title>
+<script>try{const t=localStorage.getItem('fbv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface-1:#ffffff; --surface-2:#f1f1ef; --border:#e3e3df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececec; --axis:#bdbdbd;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#8b5cf6; --warn:#b25e00;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2a2a2a; --axis:#4a4a4a;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#a78bfa; --warn:#f2a600;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2a2a2a; --axis:#4a4a4a;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#a78bfa; --warn:#f2a600;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--s1)}
+button{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:5px 11px;cursor:pointer}
+button:hover{background:var(--surface-2)}
+.topnav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topnav div{max-width:1320px;margin:auto;padding:8px 32px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.topnav a{color:var(--text-secondary);text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:var(--surface-2);color:var(--text-primary)}
+.topnav a.on{background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border)}
+.topnav .brand{font-weight:650;color:var(--text-primary);margin-right:8px}
+.topnav .sp{flex:1}
+main{max-width:1320px;margin:auto;padding:24px 32px 48px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:stretch}
+@media (max-width:980px){.hero{grid-template-columns:1fr}}
+.welcome{background:linear-gradient(135deg,color-mix(in srgb,var(--s1) 16%,var(--surface-1)),var(--surface-1) 60%);border:1px solid var(--border);border-radius:16px;padding:26px 28px}
+.welcome h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}
+.welcome p{margin:0;color:var(--text-secondary);max-width:640px}
+.welcome .big{font-size:56px;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:14px;line-height:1}
+.welcome .bigl{color:var(--text-secondary)}
+.today{background:var(--surface-1);border:1px solid var(--border);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.today h2{margin:0;font-size:16px}
+.today .sub{color:var(--text-secondary);font-size:12.5px}
+.today .mem{border-left:3px solid var(--s2);padding:6px 10px;background:var(--surface-2);border-radius:6px;font-size:13px}
+.today .mem b{font-weight:600}
+.today .mem a{text-decoration:none}
+.today .mem q{display:block;color:var(--text-secondary);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h2.sec{font-size:18px;margin:30px 0 10px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;display:block}
+a.kpi:hover{border-color:var(--s1)}
+.kpi .v{font-size:24px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--text-secondary);font-size:12.5px}
+.feat{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.fc{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;display:flex;gap:14px;transition:border-color .15s,transform .15s}
+.fc:hover{border-color:var(--s1);transform:translateY(-1px)}
+.fc .ic{font-size:26px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);flex:none}
+.fc h3{margin:0 0 4px;font-size:15px}
+.fc p{margin:0;color:var(--text-secondary);font-size:13px}
+.fc .new{font-size:10.5px;font-weight:700;color:var(--s2);border:1px solid var(--s2);border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.yrs{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.yrs .bars{display:flex;gap:6px;align-items:flex-end;height:150px}
+.yrs .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-decoration:none;color:var(--text-secondary);font-size:11px;height:100%;justify-content:flex-end}
+.yrs .b i{display:block;width:100%;background:var(--s1);border-radius:5px 5px 0 0;min-height:2px}
+.yrs .b:hover i{background:var(--s2)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--surface-2)}
+footer{max-width:1320px;margin:auto;padding:0 32px 40px;color:var(--text-secondary);font-size:12px}
+</style>
+</head>
+<body>
+<nav class="topnav"><div>
+  <span class="brand">📦 Kho Facebook</span>
+  <a class="on" href="index.html">Trang chủ</a><a href="dashboard.html">Thống kê</a><a href="viewer.html">Tin nhắn</a><a href="search.html">Tìm kiếm</a><a href="memories.html">Ngày này năm xưa</a><a href="recap.html">Năm của bạn</a><a href="explorer.html">Khám phá dữ liệu</a>
+  <span class="sp"></span><button id="theme" title="Đổi giao diện sáng/tối">◐</button>
+</div></nav>
+<main id="app"></main>
+<footer>Mọi trang chạy hoàn toàn trên máy của bạn (mở trực tiếp file HTML, không cần Internet hay máy chủ). Sinh bởi <code>fbvault.py</code> + <code>fbvault_plus.py</code>.</footer>
+<script>const D = /*__DATA__*/null;</script>
+<script>
+(() => {
+'use strict';
+const app = document.getElementById('app');
+const nf = new Intl.NumberFormat('vi-VN');
+const fmt = n => nf.format(Math.round(n || 0));
+const fmtB = b => b >= 1e9 ? (b / 1e9).toFixed(1).replace('.', ',') + ' GB' : Math.round(b / 1e6) + ' MB';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d10 = s => s ? s.slice(0, 10).split('-').reverse().join('/') : '—';
+document.getElementById('theme').onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('fbv-theme', r.dataset.theme); } catch (e) {}
+};
+if (!D) { app.innerHTML = '<p>Chưa có dữ liệu — chạy <code>python fbvault.py build</code>.</p>'; return; }
+const O = D.overview, I = D.insights || {};
+const years = (new Date(O.last_activity) - new Date(O.first_activity)) / 3.156e10;
+const now = new Date();
+const md = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+
+app.innerHTML = `
+<div class="hero">
+  <div class="welcome">
+    <h1>Xin chào, ${esc(D.owner || 'bạn')} 👋</h1>
+    <p>Đây là kho sao lưu Facebook của bạn: ${years.toFixed(1).replace('.', ',')} năm dữ liệu, từ ${d10(O.first_activity)} đến ${d10(O.last_activity)}${D.registered ? ` · tham gia Facebook ngày ${d10(D.registered)}` : ''}.</p>
+    <div class="big">${fmt(O.messages)}</div>
+    <div class="bigl">tin nhắn trong ${fmt(O.threads)} cuộc trò chuyện · ${fmtB(D.storage.total_bytes)} dữ liệu gốc</div>
+  </div>
+  <div class="today" id="today"><h2>📅 Ngày này năm xưa — ${now.getDate()}/${now.getMonth() + 1}</h2><div class="sub">Đang tải…</div></div>
+</div>
+
+<h2 class="sec">Khám phá</h2>
+<div class="feat">
+  ${[
+    ['📊', 'Thống kê', 'Biểu đồ tin nhắn, thói quen, bạn bè thân thiết, quảng cáo & quyền riêng tư, 20+ bảng chi tiết.', 'dashboard.html', 0],
+    ['💬', 'Lịch sử tin nhắn', 'Đọc lại mọi cuộc trò chuyện như Messenger, nhảy tới ngày, xem ảnh/video/ghi âm.', 'viewer.html', 0],
+    ['🔎', 'Tìm kiếm toàn bộ', `Tìm trong ${fmt(O.messages)} tin nhắn ngay trên trình duyệt, gõ không dấu vẫn ra.`, 'search.html', 1],
+    ['🕰️', 'Ngày này năm xưa', 'Mỗi ngày trong năm: bạn đã nhắn gì, đăng gì, kết bạn với ai ở các năm trước.', 'memories.html', 1],
+    ['🎁', 'Năm của bạn', 'Tổng kết từng năm kiểu "Wrapped": người nhắn nhiều nhất, ngày sôi nổi, giờ hay online.', 'recap.html', 1],
+    ['🗂️', 'Khám phá dữ liệu', `Duyệt cả ${fmt(O.datasets)} bộ dữ liệu JSON dạng bảng: lọc, xem JSON gốc, tải CSV.`, 'explorer.html', 1],
+  ].map(([ic, t, p, href, n]) => `<a class="fc" href="${href}"><div class="ic">${ic}</div><div><h3>${t}${n ? '<span class="new">MỚI</span>' : ''}</h3><p>${p}</p></div></a>`).join('')}
+</div>
+
+<h2 class="sec">Con số nổi bật</h2>
+<div class="kpis">
+  ${[
+    ['Bạn đã gửi', O.sent, 'tin nhắn', 'recap.html'],
+    ['Bạn bè', O.friends, '', 'dashboard.html#list=friends'],
+    ['Bài viết', O.posts, '', 'dashboard.html#list=posts'],
+    ['Cuộc gọi', O.call_minutes, 'phút', 'dashboard.html#messages'],
+    ['Chuỗi ngày nhắn liên tục', O.longest_streak, 'ngày', 'dashboard.html#habits'],
+    ['Nhà quảng cáo có dữ liệu của bạn', I.advertisers, '', 'dashboard.html#privacy'],
+    ['Ứng dụng/website gửi dữ liệu cho Meta', I.off_meta, '', 'dashboard.html#privacy'],
+    ['Lượt ghé trang cá nhân', I.profile_visits, '', 'dashboard.html#people'],
+  ].filter(k => k[1] != null).map(([l, v, u, href]) => `<a class="kpi" href="${href}"><div class="v">${fmt(v)}${u ? ` <span style="font-size:13px;color:var(--text-secondary)">${u}</span>` : ''}</div><div class="l">${esc(l)}</div></a>`).join('')}
+</div>
+
+<h2 class="sec">Tin nhắn theo năm</h2>
+<div class="yrs"><div class="bars" id="ybars"></div><div style="color:var(--text-secondary);font-size:12px;margin-top:8px">Nhấp một năm để xem bản tổng kết năm đó.</div></div>
+
+${D.gallery && D.gallery.length ? `<h2 class="sec">Ảnh gần đây</h2><div class="gal">${D.gallery.map(g => `<img loading="lazy" src="${g.src}" alt="${esc(g.caption)}" title="${d10(g.ts)} · ${esc(g.caption)}" onerror="this.remove()">`).join('')}</div>` : ''}
+`;
+
+/* thanh theo năm */
+{
+  const ys = (D.years || []).filter(y => y.sent + y.received > 0);
+  const max = Math.max(1, ...ys.map(y => y.sent + y.received));
+  document.getElementById('ybars').innerHTML = ys.map(y => {
+    const v = y.sent + y.received;
+    return `<a class="b" href="recap.html#y=${y.year}" title="${y.year}: ${fmt(v)} tin nhắn (gửi ${fmt(y.sent)})"><span>${v >= 1000 ? Math.round(v / 1000) + 'k' : v}</span><i style="height:${(v / max * 100).toFixed(1)}%"></i><span>${y.year}</span></a>`;
+  }).join('');
+}
+
+/* ngày này năm xưa */
+window.__MD__ = (key, years) => {
+  const el = document.getElementById('today');
+  const items = years.filter(y => y.year < now.getFullYear());
+  if (!items.length) { el.querySelector('.sub').textContent = 'Không có kỷ niệm nào vào ngày này.'; return; }
+  el.querySelector('.sub').textContent = `${items.length} năm có hoạt động vào ngày này`;
+  items.slice(0, 4).forEach(y => {
+    const ago = now.getFullYear() - y.year;
+    const s = (y.samples || [])[0];
+    const what = [y.count ? `${fmt(y.count)} tin nhắn` : '', y.posts ? `${y.posts.length} bài viết` : '', y.friends ? `${y.friends.length} bạn mới` : ''].filter(Boolean).join(' · ');
+    el.insertAdjacentHTML('beforeend', `<div class="mem"><a href="memories.html#d=${key}"><b>${ago} năm trước</b> (${y.year})</a> — ${what}${s ? `<q>${s.me ? 'Bạn' : esc(s.who)}: ${esc(s.text)}</q>` : ''}</div>`);
+  });
+  el.insertAdjacentHTML('beforeend', `<a href="memories.html#d=${key}" style="font-size:13px">Xem tất cả kỷ niệm ngày ${now.getDate()}/${now.getMonth() + 1} →</a>`);
+};
+const sc = document.createElement('script');
+sc.src = 'memories/d/' + md + '.js';
+sc.onerror = () => { document.querySelector('#today .sub').textContent = 'Không có kỷ niệm nào vào ngày này.'; };
+document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tìm kiếm tin nhắn — Kho sao lưu Facebook</title>
+<script>try{const t=localStorage.getItem('fbv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface-1:#ffffff; --surface-2:#f1f1ef; --border:#e3e3df;
+  --text-primary:#191919; --text-secondary:#666666;
+  --s1:#257de0; --s2:#f47230; --hl:#ffe08a; --me:#dcebfd;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --s1:#338ced; --s2:#e76624; --hl:#7a5a00; --me:#16345c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --s1:#338ced; --s2:#e76624; --hl:#7a5a00; --me:#16345c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--s1)}
+button,input,select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 11px}
+button{cursor:pointer}
+button:hover{background:var(--surface-2)}
+.topnav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topnav div{max-width:1320px;margin:auto;padding:8px 32px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.topnav a{color:var(--text-secondary);text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:var(--surface-2);color:var(--text-primary)}
+.topnav a.on{background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border)}
+.topnav .brand{font-weight:650;color:var(--text-primary);margin-right:8px}
+.topnav .sp{flex:1}
+main{max-width:1000px;margin:auto;padding:24px 32px 48px}
+h1{font-size:24px;margin:0 0 4px}
+.lead{color:var(--text-secondary);margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px}
+.bar input[type=search]{flex:1;min-width:260px;font-size:16px;padding:9px 14px}
+.bar label{display:flex;gap:6px;align-items:center;color:var(--text-secondary);font-size:13px}
+.bar input[type=number]{width:84px}
+.prog{height:4px;background:var(--surface-2);border-radius:2px;margin:12px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--s1);transition:width .15s}
+#status{color:var(--text-secondary);font-size:13px;min-height:20px}
+.facets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.facets a{border:1px solid var(--border);border-radius:14px;padding:2px 10px;font-size:12.5px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);cursor:pointer}
+.facets a.on,.facets a:hover{border-color:var(--s1);color:var(--s1)}
+.facets a b{color:var(--text-secondary);font-weight:600;margin-left:4px}
+.r{display:block;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0;text-decoration:none;color:inherit}
+.r:hover{border-color:var(--s1)}
+.r.me{background:color-mix(in srgb,var(--me) 55%,var(--surface-1))}
+.r .h{display:flex;gap:10px;font-size:12.5px;color:var(--text-secondary);flex-wrap:wrap}
+.r .h b{color:var(--text-primary);font-weight:600}
+.r .t{white-space:pre-wrap;word-break:break-word;margin-top:3px}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+.more{text-align:center;margin:16px}
+.tips{color:var(--text-secondary);font-size:13px;background:var(--surface-1);border:1px dashed var(--border);border-radius:10px;padding:12px 16px;margin-top:16px}
+.tips code{background:var(--surface-2);padding:0 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<nav class="topnav"><div>
+  <span class="brand">📦 Kho Facebook</span>
+  <a href="index.html">Trang chủ</a><a href="dashboard.html">Thống kê</a><a href="viewer.html">Tin nhắn</a><a class="on" href="search.html">Tìm kiếm</a><a href="memories.html">Ngày này năm xưa</a><a href="recap.html">Năm của bạn</a><a href="explorer.html">Khám phá dữ liệu</a>
+  <span class="sp"></span><button id="theme" title="Đổi giao diện sáng/tối">◐</button>
+</div></nav>
+<main>
+  <h1>🔎 Tìm kiếm toàn bộ tin nhắn</h1>
+  <p class="lead" id="lead">Đang nạp chỉ mục…</p>
+  <form class="bar" id="f">
+    <input type="search" id="q" placeholder='Gõ từ khoá, ví dụ: hop lop, "sinh nhật", -spam' autofocus>
+    <select id="who"><option value="">Mọi người gửi</option><option value="me">Chỉ tin của tôi</option><option value="them">Chỉ tin người khác</option></select>
+    <select id="kind"><option value="">Nhóm & cá nhân</option><option value="g">Chỉ nhóm</option><option value="d">Chỉ cá nhân</option></select>
+    <label>Từ năm <input type="number" id="y0" min="2000" max="2100"></label>
+    <label>đến <input type="number" id="y1" min="2000" max="2100"></label>
+    <label title="Bật: phân biệt dấu (ho ≠ họ)"><input type="checkbox" id="exact"> Đúng dấu</label>
+    <button type="submit">Tìm</button>
+  </form>
+  <div class="prog"><i id="pb"></i></div>
+  <div id="status"></div>
+  <div class="facets" id="facets"></div>
+  <div id="res"></div>
+  <div class="tips">
+    <b>Mẹo:</b> gõ không dấu vẫn khớp có dấu (<code>hop lop</code> → “họp lớp”) · nhiều từ = phải chứa tất cả · <code>"cụm từ"</code> tìm nguyên cụm · <code>-từ</code> loại trừ · thêm <code>@tên</code> hoặc <code>@"họ tên"</code> để lọc người gửi (vd. <code>@hai</code>).
+    Nhấp vào kết quả để mở đúng tin nhắn đó trong <a href="viewer.html">lịch sử tin nhắn</a>. Lần tìm đầu tiên cần nạp toàn bộ chỉ mục nên hơi chậm; những lần sau rất nhanh.
+  </div>
+</main>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const nf = new Intl.NumberFormat('vi-VN');
+const fmt = n => nf.format(n || 0);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#theme').onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('fbv-theme', r.dataset.theme); } catch (e) {}
+};
+
+/* ---- chữ không dấu → lớp ký tự có dấu ---- */
+const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const CLS = {a: 'aàáảãạăằắẳẵặâầấẩẫậ', e: 'eèéẻẽẹêềếểễệ', i: 'iìíỉĩị', o: 'oòóỏõọôồốổỗộơờớởỡợ', u: 'uùúủũụưừứửữự', y: 'yỳýỷỹỵ', d: 'dđ'};
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const WB = String.raw`(?<![\p{L}\p{N}])`;  // chỉ khớp ở đầu từ: "hop" không khớp "shop"
+const termRe = (t, exact) => WB + (exact ? reEsc(t.toLowerCase()) : [...fold(t)].map(c => CLS[c] ? `[${CLS[c]}]` : reEsc(c)).join(''));
+
+let IDX = null; const CH = []; let loaded = 0;
+window.__SI__ = d => {
+  IDX = d;
+  const ys = new Date().getFullYear();
+  $('#lead').textContent = `Tìm trong ${fmt(d.messages)} tin nhắn có chữ, thuộc ${fmt(d.threads.length)} cuộc trò chuyện của ${d.owner}. Mọi thứ chạy trên máy bạn.`;
+  route();
+};
+window.__SC__ = (n, rows) => { CH[n] = rows; loaded++; $('#pb').style.width = (loaded / IDX.chunks * 100).toFixed(1) + '%'; };
+const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.charset = 'utf-8'; s.onload = () => { s.remove(); ok(); }; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
+load('search/index.js').catch(() => { $('#lead').textContent = 'Không tìm thấy chỉ mục search/index.js — chạy lại "python fbvault.py build".'; });
+async function ensureAll() {
+  if (loaded === IDX.chunks) return;
+  $('#status').textContent = 'Đang nạp chỉ mục tìm kiếm…';
+  for (let i = 0; i < IDX.chunks; i += 4) {
+    await Promise.all([i, i + 1, i + 2, i + 3].filter(k => k < IDX.chunks && !CH[k]).map(k => load(`search/c${k}.js`)));
+    $('#status').textContent = `Đang nạp chỉ mục… ${Math.round(loaded / IDX.chunks * 100)}%`;
+  }
+}
+
+/* ---- phân tích truy vấn ---- */
+function parse(q, exact) {
+  const inc = [], exc = []; let sender = null;
+  q.replace(/@"([^"]+)"|(-?)"([^"]+)"|(\S+)/g, (_, who, neg, phrase, word) => {
+    if (who) { sender = new RegExp(termRe(who, false), 'iu'); return; }
+    let t = phrase ?? word;
+    if (!phrase && t.startsWith('@') && t.length > 1) { sender = new RegExp(termRe(t.slice(1), false), 'iu'); return; }
+    let n = !!neg;
+    if (!phrase && t.startsWith('-') && t.length > 1) { n = true; t = t.slice(1); }
+    (n ? exc : inc).push(new RegExp(termRe(t, exact), 'iu'));
+  });
+  return {inc, exc, sender};
+}
+
+let HITS = [], SHOWN = 0, FACET = null, lastKey = '';
+async function run() {
+  if (!IDX) return;
+  const q = $('#q').value.trim();
+  const opts = {who: $('#who').value, kind: $('#kind').value, y0: +$('#y0').value || 0, y1: +$('#y1').value || 9999, exact: $('#exact').checked};
+  const key = JSON.stringify([q, opts]);
+  history.replaceState(null, '', '#' + new URLSearchParams({q, ...Object.fromEntries(Object.entries(opts).filter(([, v]) => v && v !== 9999))}).toString());
+  if (!q) { $('#res').innerHTML = ''; $('#status').textContent = ''; $('#facets').innerHTML = ''; return; }
+  await ensureAll();
+  const P = parse(q, opts.exact);
+  if (!P.inc.length && !P.sender) { $('#status').textContent = 'Hãy nhập ít nhất một từ khoá.'; return; }
+  const t0 = performance.now();
+  const ts0 = opts.y0 ? Date.UTC(opts.y0, 0, 1) / 1000 - IDX.tz * 3600 : 0;
+  const ts1 = opts.y1 < 9999 ? Date.UTC(opts.y1 + 1, 0, 1) / 1000 - IDX.tz * 3600 : 1e12;
+  const people = IDX.people, threads = IDX.threads;
+  const senderOk = P.sender ? people.map(p => P.sender.test(p || '')) : null;
+  HITS = [];
+  for (const rows of CH) for (const r of rows) {
+    const [ti, ts, si, , me, text] = r;
+    if (ts < ts0 || ts >= ts1) continue;
+    if (opts.who === 'me' && !me || opts.who === 'them' && me) continue;
+    if (opts.kind && (opts.kind === 'g') !== !!threads[ti][2]) continue;
+    if (senderOk && !senderOk[si]) continue;
+    let ok = true;
+    for (const re of P.inc) if (!re.test(text)) { ok = false; break; }
+    if (!ok) continue;
+    for (const re of P.exc) if (re.test(text)) { ok = false; break; }
+    if (ok) HITS.push(r);
+  }
+  HITS.sort((a, b) => b[1] - a[1]);
+  const ms = Math.round(performance.now() - t0);
+  $('#status').textContent = `${fmt(HITS.length)} kết quả · ${ms} ms${HITS.length ? ' · mới nhất trước' : ''}`;
+  P.all = P.inc;
+  window.__P = P;
+  FACET = null;
+  facets();
+  SHOWN = 0; $('#res').innerHTML = ''; more();
+}
+function facets() {
+  const c = new Map();
+  HITS.forEach(r => c.set(r[0], (c.get(r[0]) || 0) + 1));
+  const top = [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  $('#facets').innerHTML = top.length > 1 ? `<a data-t="" class="${FACET == null ? 'on' : ''}">Tất cả<b>${fmt(HITS.length)}</b></a>` + top.map(([ti, n]) => `<a data-t="${ti}" class="${FACET === ti ? 'on' : ''}">${esc(IDX.threads[ti][1])}<b>${fmt(n)}</b></a>`).join('') : '';
+  $('#facets').querySelectorAll('a').forEach(a => a.onclick = () => { FACET = a.dataset.t === '' ? null : +a.dataset.t; facets(); SHOWN = 0; $('#res').innerHTML = ''; more(); });
+}
+function hl(text) {
+  let h = esc(text);
+  for (const re of window.__P.inc) h = h.replace(new RegExp(re.source, 'giu'), m => `<mark>${m}</mark>`);
+  return h;
+}
+function more() {
+  const list = FACET == null ? HITS : HITS.filter(r => r[0] === FACET);
+  const sl = list.slice(SHOWN, SHOWN + 100);
+  const tz = IDX.tz * 3600;
+  $('#res').querySelector('.more')?.remove();
+  $('#res').insertAdjacentHTML('beforeend', sl.map(([ti, ts, si, i, me, text]) => {
+    const d = new Date((ts + tz) * 1000).toISOString();
+    const th = IDX.threads[ti];
+    return `<a class="r ${me ? 'me' : ''}" href="viewer.html#t=${encodeURIComponent(th[0])}&i=${i}"><div class="h"><b>${esc(IDX.people[si] || '?')}</b><span>trong ${esc(th[1])}${th[2] ? ' (nhóm)' : ''}</span><span>${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)} ${d.slice(11, 16)}</span></div><div class="t">${hl(text)}</div></a>`;
+  }).join(''));
+  SHOWN += sl.length;
+  if (SHOWN < list.length) {
+    const b = document.createElement('div'); b.className = 'more';
+    b.innerHTML = `<button>Xem thêm (${fmt(list.length - SHOWN)} kết quả nữa)</button>`;
+    b.firstChild.onclick = more; $('#res').appendChild(b);
+  }
+}
+function route() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (!p.get('q')) return;
+  $('#q').value = p.get('q'); $('#who').value = p.get('who') || ''; $('#kind').value = p.get('kind') || '';
+  $('#y0').value = p.get('y0') || ''; $('#y1').value = p.get('y1') || ''; $('#exact').checked = p.get('exact') === 'true';
+  run();
+}
+$('#f').onsubmit = e => { e.preventDefault(); run(); };
+['who', 'kind', 'exact'].forEach(id => $('#' + id).onchange = () => $('#q').value.trim() && run());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "participants": [
+    {
+      "name": "Ph\u00e1\u00ba\u00a1m Minh \u00c4\u0090\u00e1\u00bb\u00a9c"
+    },
+    {
+      "name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Ph\u00e1\u00ba\u00a1m Minh \u00c4\u0090\u00e1\u00bb\u00a9c",
+      "timestamp_ms": 1714690407000,
+      "content": "M\u00c3\u00acnh v\u00e1\u00ba\u00abn \u00e1\u00bb\u0095n, c\u00e1\u00ba\u00a3m \u00c6\u00a1n nh\u00c3\u00a9!",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ph\u00e1\u00ba\u00a1m Minh \u00c4\u0090\u00e1\u00bb\u00a9c",
+      "timestamp_ms": 1714645646000,
+      "content": "L\u00e1\u00ba\u00a7n sau m\u00c3\u00acnh l\u00e1\u00ba\u00a1i \u00c4\u0091i \u00c4\u0090\u00c3\u00a0 L\u00e1\u00ba\u00a1t nh\u00c3\u00a9",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ph\u00e1\u00ba\u00a1m Minh \u00c4\u0090\u00e1\u00bb\u00a9c",
+      "timestamp_ms": 1714605175000,
+      "content": "H\u00e1\u00ba\u00b9n g\u00e1\u00ba\u00b7p l\u00e1\u00ba\u00a1i!",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Ph\u00e1\u00ba\u00a1m Minh \u00c4\u0090\u00e1\u00bb\u00a9c",
+  "is_still_participant": true,
+  "thread_path": "message_requests/phamminhduc_1000000000000006",
+  "magic_words": []
+}

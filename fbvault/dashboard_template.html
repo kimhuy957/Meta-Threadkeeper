@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho sao lưu Facebook — Thống kê</title>
+<script>try{const t=localStorage.getItem('fbv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface-1:#ffffff; --surface-2:#f1f1ef; --border:#e3e3df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececec; --axis:#bdbdbd;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --seq0:#f1f5fb; --seq1:#cce3fd; --seq2:#9dc8f7; --seq3:#6aabf1; --seq4:#338ced; --seq5:#2370cd; --seq6:#1757ac; --seq7:#0e3d7e;
+  --warn:#b25e00;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2a2a2a; --axis:#4a4a4a;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888;
+    --seq0:#1e2430; --seq1:#0e3d7e; --seq2:#0f4a96; --seq3:#1757ac; --seq4:#2370cd; --seq5:#338ced; --seq6:#6aabf1; --seq7:#b6d5f8;
+    --warn:#f2a600;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2a2a2a; --axis:#4a4a4a;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888;
+  --seq0:#1e2430; --seq1:#0e3d7e; --seq2:#0f4a96; --seq3:#1757ac; --seq4:#2370cd; --seq5:#338ced; --seq6:#6aabf1; --seq7:#b6d5f8;
+  --warn:#f2a600;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{padding:28px 32px 12px;max-width:1320px;margin:auto;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+header h1{margin:0;font-size:24px;font-weight:650;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--text-secondary)}
+header .sp{flex:1}
+button{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:5px 11px;cursor:pointer}
+button:hover{background:var(--surface-2)}
+button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+nav div{max-width:1320px;margin:auto;padding:8px 32px;display:flex;gap:4px;overflow-x:auto}
+nav a{color:var(--text-secondary);text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--surface-2);color:var(--text-primary)}
+main{max-width:1320px;margin:auto;padding:8px 32px 48px}
+section{scroll-margin-top:60px}
+h2{font-size:18px;margin:32px 0 4px;font-weight:650}
+.lead{color:var(--text-secondary);margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+@media (max-width:980px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px 18px;min-width:0}
+.card h3{margin:0;font-size:14px;font-weight:600}
+.card .sub{color:var(--text-secondary);font-size:12.5px;margin:2px 0 10px}
+.card .head{display:flex;gap:8px;align-items:flex-start}
+.card .head > div{flex:1}
+.tbtn{font-size:12px;padding:3px 9px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.kpi .v{font-size:26px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--text-secondary);font-size:12.5px}
+.kpi .n{color:var(--text-secondary);font-size:11.5px;margin-top:2px}
+.hero{display:flex;gap:18px;align-items:center;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px;flex-wrap:wrap}
+.hero .big{font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero .txt{color:var(--text-secondary);max-width:760px}
+.hb{display:grid;grid-template-columns:minmax(90px,var(--lw,38%)) 1fr auto;gap:6px 10px;align-items:center}
+.hb .lab{display:flex;align-items:center;gap:7px;min-width:0;font-size:13px}
+.hb .lab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .av{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;background:var(--surface-2);display:grid;place-items:center;font-size:11px;color:var(--text-secondary)}
+.hb .trk{height:16px;position:relative;cursor:default}
+.hb .bar{height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.hb .bar.alt{background:var(--s2)}
+.hb .val{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--text-secondary);text-align:right;min-width:48px}
+.hb .row:hover{background:var(--surface-2)}
+.hb .lnk{cursor:pointer}
+.hb a.nm{color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .lab:hover a.nm,.hb a.nm:focus{text-decoration:underline;color:var(--s1)}
+.sub a,.lead a{color:var(--s1)}
+a.kpi{color:inherit;text-decoration:none;display:block}
+a.kpi:hover{border-color:var(--s1)}
+a.kpi .l::after{content:" →";color:var(--s1)}
+.mpanel{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+.mpanel h4{margin:0 0 6px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{border:1px solid var(--border);border-radius:16px;padding:3px 10px;font-size:12.5px;text-decoration:none;color:var(--text-primary);background:var(--surface-2)}
+.chips a:hover{border-color:var(--s1);color:var(--s1)}
+.chips a b{font-weight:600;color:var(--text-secondary);margin-left:4px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button span{color:var(--text-secondary);font-size:12px;margin-left:4px}
+.tabs button[aria-pressed="true"] span{color:inherit;opacity:.75}
+.dtbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.dtbar input,.dtbar select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:5px 10px}
+.dtbar input{min-width:260px;flex:1;max-width:420px}
+.dtbar .cnt{color:var(--text-secondary);font-size:12.5px;flex:1}
+.dt table th{cursor:pointer;user-select:none;white-space:nowrap;position:sticky;top:0;background:var(--surface-1)}
+.dt table th:hover{color:var(--s1)}
+.dt table th.on::after{content:" ▾"}
+.dt table th.on.asc::after{content:" ▴"}
+.dt td{vertical-align:top}
+.dt td a{color:var(--s1);text-decoration:none}
+.dt td a:hover{text-decoration:underline}
+.dt td .av{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;background:var(--surface-2);display:inline-grid;place-items:center;font-size:11px;color:var(--text-secondary)}
+.dt td.wrap{white-space:normal;max-width:520px}
+.dt td.muted{color:var(--text-secondary)}
+.dtw{max-height:640px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px;font-size:12.5px;color:var(--text-secondary)}
+svg text{fill:var(--text-secondary);font-size:11px;font-family:inherit}
+svg .lbl{fill:var(--text-primary);font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-primary);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.seg{display:inline-flex;gap:4px;margin-bottom:8px}
+.heat{display:grid;grid-template-columns:28px repeat(24,1fr);gap:2px;font-size:10.5px;color:var(--text-secondary)}
+.heat .cell{aspect-ratio:1.5;border-radius:3px;min-height:12px}
+.heat .cell:hover{outline:2px solid var(--text-primary);outline-offset:-1px}
+.heat .hl{text-align:center}
+.scale{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:var(--text-secondary)}
+.scale span.sw{width:22px;height:10px;border-radius:2px;display:inline-block}
+.sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.sm .card{padding:12px 14px}
+.sm .total{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--border)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{max-height:340px;overflow:auto;margin-top:6px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gal figure{margin:0;background:var(--surface-2);border-radius:10px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.gal figcaption{font-size:11.5px;color:var(--text-secondary);padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:var(--surface-1);border-radius:6px;color:var(--text-secondary);font-size:13px}
+#tip{position:fixed;pointer-events:none;z-index:20;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.14);display:none;max-width:300px}
+#tip b{font-weight:600}
+#tip .k{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+footer{max-width:1320px;margin:auto;padding:0 32px 40px;color:var(--text-secondary);font-size:12px}
+.empty{padding:60px;text-align:center;color:var(--text-secondary)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">Kho sao lưu Facebook</h1>
+    <p id="subtitle"></p>
+  </div>
+  <div class="sp"></div>
+  <button id="theme" title="Đổi giao diện sáng/tối">◐ Giao diện</button>
+</header>
+<nav><div>
+  <a href="index.html">🏠</a><a href="#overview">Tổng quan</a><a href="#messages">Tin nhắn</a><a href="#habits">Thói quen</a>
+  <a href="#social">Mạng xã hội</a><a href="#people">Bạn thân</a><a href="#privacy">Quảng cáo & riêng tư</a><a href="#fbtime">Thời gian dùng</a><a href="#security">Đăng nhập</a><a href="#storage">Lưu trữ</a><a href="#lists">Chi tiết</a><a href="#photos">Ảnh</a>
+  <a href="viewer.html"><b>💬 Tin nhắn</b></a><a href="search.html"><b>🔎 Tìm kiếm</b></a><a href="memories.html"><b>🕰️ Năm xưa</b></a><a href="recap.html"><b>🎁 Năm của bạn</b></a><a href="explorer.html"><b>🗂️ Dữ liệu</b></a>
+</div></nav>
+<main id="app"></main>
+<footer>Trang này chạy hoàn toàn trên máy của bạn, không tải thư viện hay gửi dữ liệu ra Internet. Sinh bởi <code>fbvault.py</code>. Ảnh được nạp trực tiếp từ thư mục bản tải xuống gốc — nếu di chuyển thư mục, ảnh sẽ không hiện.</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const S = /*__STATS__*/null;
+</script>
+<script>
+(() => {
+'use strict';
+const app = document.getElementById('app');
+if (!S) { app.innerHTML = '<div class="empty">Chưa có dữ liệu. Chạy <code>python fbvault.py build --src … --out …</code> để sinh dashboard.</div>'; return; }
+
+/* ---------- tiện ích ---------- */
+const nf = new Intl.NumberFormat('vi-VN');
+const fmt = n => nf.format(Math.round(n || 0));
+const fmtB = b => b >= 1e9 ? (b / 1e9).toFixed(1).replace('.', ',') + ' GB' : b >= 1e6 ? Math.round(b / 1e6) + ' MB' : Math.round(b / 1e3) + ' KB';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d10 = s => s ? s.slice(0, 10).split('-').reverse().join('/') : '—';
+const yr = s => s ? s.slice(0, 4) : '—';
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, at = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+const tip = document.getElementById('tip');
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+
+function niceTicks(max, n = 4) {
+  if (max <= 0) return [0, 1];
+  const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
+  const out = []; for (let v = 0; v <= max + step * 0.001; v += step) out.push(v);
+  if (out[out.length - 1] < max) out.push(out[out.length - 1] + step);
+  return out;
+}
+const compact = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0).replace('.', ',') + ' tr' : v >= 1e3 ? (v / 1e3).toFixed(v % 1e3 ? 1 : 0).replace('.', ',') + 'k' : String(v);
+
+const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const L = S && S.lists || {};
+const V = (id, d) => 'viewer.html#t=' + encodeURIComponent(id) + (d ? '&d=' + d : '');
+const LIST = (tab, q, x) => '#list=' + tab + (q ? '&q=' + encodeURIComponent(q) : '') + (x ? '&x=' + encodeURIComponent(x) : '');
+const dtm = s => s ? `${d10(s)} ${s.slice(11, 16)}` : '—';
+const WDS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+const wd = day => WDS[new Date(day + 'T12:00:00').getDay()];
+const who = n => !n ? '(không rõ tên)' : n === 'Người dùng Facebook' ? 'Người dùng Facebook (tài khoản đã xoá/ẩn)' : n;
+const LBL = {
+  types: {text:'Văn bản', photo:'Ảnh', video:'Video', audio:'Ghi âm', gif:'GIF', sticker:'Nhãn dán', share:'Chia sẻ liên kết', file:'Tệp đính kèm', call:'Cuộc gọi', unsent:'Đã thu hồi', other:'Không nội dung (tài khoản đã xoá…)'},
+  kinds: {inbox:'Hộp thư', archived_threads:'Đã lưu trữ', e2ee_cutover:'Mã hoá đầu-cuối', e2ee_cutover_archived:'E2EE · lưu trữ', e2ee_cutover_filtered:'E2EE · đã lọc', e2ee_storage:'Lưu trữ mã hoá', filtered_threads:'Đã lọc (spam)', message_requests:'Tin nhắn chờ'},
+  media: {photo:'Ảnh', video:'Video', gif:'GIF', audio:'Âm thanh', file:'Tài liệu & tệp khác'},
+  react: {LIKE:'👍 Thích', LOVE:'❤️ Yêu thích', HAHA:'😆 Haha', WOW:'😮 Wow', SORRY:'😢 Buồn', ANGER:'😡 Phẫn nộ', CARE:'🤗 Thương thương', TOTO:'Toto (đặc biệt)', DOROTHY:'Dorothy (đặc biệt)', NONE:'Không rõ'},
+  yearly: {messages:'Tin nhắn', posts:'Bài viết', comments:'Bình luận', reactions:'Lượt cảm xúc', searches:'Lượt tìm kiếm', friends_added:'Bạn bè mới', friends_removed:'Huỷ kết bạn', groups_joined:'Nhóm tham gia', pages_liked:'Trang đã thích'},
+};
+
+/* ---------- khung card ---------- */
+const renderers = [];
+function card(parent, {title, sub = '', span = 'c6', table}) {
+  const el = h(`<div class="card ${span}"><div class="head"><div><h3>${esc(title)}</h3><div class="sub">${sub}</div></div>${table ? '<button class="tbtn" aria-pressed="false">Bảng</button>' : ''}</div><div class="body"></div><div class="tablewrap" hidden></div></div>`);
+  parent.appendChild(el);
+  if (table) {
+    const btn = el.querySelector('.tbtn'), tw = el.querySelector('.tablewrap');
+    btn.onclick = () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', on);
+      tw.hidden = !on;
+      if (on && !tw.firstChild) {
+        const {cols, rows} = table();
+        tw.innerHTML = `<table><thead><tr>${cols.map(c => `<th class="${c.n ? 'n' : ''}">${esc(c.t)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${cols[i].n ? 'n' : ''}">${cols[i].n ? fmt(v) : esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      }
+    };
+  }
+  return el.querySelector('.body');
+}
+function section(id, title, lead) {
+  const s = h(`<section id="${id}"><h2>${esc(title)}</h2><p class="lead">${lead}</p><div class="grid"></div></section>`);
+  app.appendChild(s);
+  return s.querySelector('.grid');
+}
+let REG = true;
+function draw(el, fn) { const r = () => { el.innerHTML = ''; fn(el); }; if (REG) renderers.push(r); else r(); }
+const live = fn => { renderers.push(() => { REG = false; try { fn(); } finally { REG = true; } }); return renderers.length - 1; };
+
+/* ---------- biểu đồ thanh ngang (HTML) ---------- */
+function hbar(el, rows, {fmtV = fmt, tipFn, lw, avatars = false, alt = false} = {}) {
+  draw(el, el => {
+    const max = Math.max(...rows.map(r => r.value), 1);
+    const g = h(`<div class="hb" style="${lw ? `--lw:${lw}` : ''}"></div>`);
+    rows.forEach(r => {
+      const ini = esc((r.label || '?').trim().charAt(0).toUpperCase());
+      const av = avatars ? (r.img ? `<img class="av" loading="lazy" src="${r.img}" alt="" onerror="this.outerHTML='<span class=&quot;av&quot;>${ini}</span>'">` : `<span class="av">${ini}</span>`) : '';
+      const lab = h(r.href ? `<div class="lab">${av}<a class="nm" href="${r.href}" title="${esc(r.label)}">${esc(r.label)}</a></div>` : `<div class="lab">${av}<span title="${esc(r.label)}">${esc(r.label)}</span></div>`);
+      const trk = h(`<div class="trk"><div class="bar ${alt ? 'alt' : ''}" style="width:${(r.value / max * 100).toFixed(2)}%"></div></div>`);
+      const val = h(`<div class="val">${fmtV(r.value)}</div>`);
+      [lab, trk, val].forEach(x => {
+        if (r.href) { x.classList.add('lnk'); if (x !== lab) x.addEventListener('click', () => { hideTip(); location.href = r.href; }); }
+        x.addEventListener('mousemove', ev => showTip(ev, (tipFn ? tipFn(r) : `<b>${esc(r.label)}</b><br>${fmtV(r.value)}`) + (r.href ? '<br><i style="color:var(--text-secondary)">Nhấp để mở</i>' : '')));
+        x.addEventListener('mouseleave', hideTip);
+        g.appendChild(x);
+      });
+    });
+    el.appendChild(g);
+  });
+}
+
+/* ---------- biểu đồ đường theo tháng (SVG) ---------- */
+function lineChart(el, labels, series, {height = 280, onPick} = {}) {
+  draw(el, el => {
+    const W = Math.max(320, el.clientWidth), H = height, m = {l: 44, r: 92, t: 10, b: 26};
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const max = Math.max(1, ...series.flatMap(s => s.values));
+    const ticks = niceTicks(max); const top = ticks[ticks.length - 1];
+    const x = i => m.l + (labels.length < 2 ? iw / 2 : i / (labels.length - 1) * iw);
+    const y = v => m.t + ih - v / top * ih;
+    const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, width: '100%', height: H, role: 'img', 'aria-label': 'Biểu đồ tin nhắn theo tháng'});
+    ticks.forEach(t => {
+      sv('line', {x1: m.l, x2: m.l + iw, y1: y(t), y2: y(t), stroke: 'var(--grid)', 'stroke-width': 1}, svg);
+      sv('text', {x: m.l - 6, y: y(t) + 4, 'text-anchor': 'end'}, svg).textContent = compact(t);
+    });
+    sv('line', {x1: m.l, x2: m.l + iw, y1: y(0), y2: y(0), stroke: 'var(--axis)'}, svg);
+    // nhãn năm
+    let lastY = null; const minGap = 38; let lastX = -1e9;
+    labels.forEach((lb, i) => {
+      const yy = lb.slice(0, 4);
+      if (yy !== lastY) {
+        lastY = yy;
+        if (x(i) - lastX >= minGap) { sv('text', {x: x(i), y: H - 8, 'text-anchor': 'middle'}, svg).textContent = yy; lastX = x(i); }
+      }
+    });
+    series.forEach(s => {
+      const d = s.values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+      sv('path', {d: d + `L${x(labels.length - 1)},${y(0)}L${x(0)},${y(0)}Z`, fill: s.color, 'fill-opacity': .08}, svg);
+      sv('path', {d, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round'}, svg);
+    });
+    // nhãn trực tiếp ở cuối đường — chống chồng chéo
+    const ends = series.map(s => ({s, y: Math.min(y(s.values[s.values.length - 1] || 0), m.t + ih - 2)})).sort((a, b) => b.y - a.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i - 1].y - ends[i].y < 14) ends[i].y = ends[i - 1].y - 14;
+    ends.forEach(e => { const t = sv('text', {x: m.l + iw + 8, y: e.y + 4, class: 'lbl'}, svg); t.textContent = e.s.name; });
+    // lớp hover
+    const cross = sv('line', {y1: m.t, y2: m.t + ih, stroke: 'var(--axis)', 'stroke-dasharray': '3 3', visibility: 'hidden'}, svg);
+    const dots = series.map(s => sv('circle', {r: 4.5, fill: s.color, stroke: 'var(--surface-1)', 'stroke-width': 2, visibility: 'hidden'}, svg));
+    const hit = sv('rect', {x: m.l, y: m.t, width: iw, height: ih, fill: 'transparent'}, svg);
+    hit.addEventListener('mousemove', ev => {
+      const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) * W / r.width;
+      const i = Math.max(0, Math.min(labels.length - 1, Math.round((px - m.l) / iw * (labels.length - 1))));
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+      dots.forEach((d, k) => { d.setAttribute('cx', x(i)); d.setAttribute('cy', y(series[k].values[i])); d.setAttribute('visibility', 'visible'); });
+      const [yy, mm] = labels[i].split('-');
+      showTip(ev, `<b>Tháng ${+mm}/${yy}</b><br>` + series.map(s => `<span class="k" style="background:${s.color}"></span>${esc(s.name)}: <b>${fmt(s.values[i])}</b>`).join('<br>') + (onPick ? '<br><i style="color:var(--text-secondary)">Nhấp để xem các cuộc trò chuyện tháng này</i>' : ''));
+    });
+    if (onPick) {
+      hit.style.cursor = 'pointer';
+      hit.addEventListener('click', ev => {
+        const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) * W / r.width;
+        onPick(labels[Math.max(0, Math.min(labels.length - 1, Math.round((px - m.l) / iw * (labels.length - 1))))]);
+      });
+    }
+    hit.addEventListener('mouseleave', () => { hideTip(); cross.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); });
+    el.appendChild(svg);
+  });
+}
+
+/* ---------- cột dọc (SVG) ---------- */
+function vbar(el, rows, {height = 150, color = 'var(--s1)', fmtV = fmt, every, axisFmt = compact} = {}) {
+  draw(el, el => {
+    const W = Math.max(200, el.clientWidth), H = height, m = {l: axisFmt === compact ? 34 : 52, r: 4, t: 8, b: 20};
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const max = Math.max(1, ...rows.map(r => r.value));
+    const ticks = niceTicks(max, 3); const top = ticks[ticks.length - 1];
+    const svg = sv('svg', {viewBox: `0 0 ${W} ${H}`, width: '100%', height: H});
+    ticks.forEach(t => {
+      const yy = m.t + ih - t / top * ih;
+      sv('line', {x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: 'var(--grid)'}, svg);
+      sv('text', {x: m.l - 5, y: yy + 4, 'text-anchor': 'end'}, svg).textContent = axisFmt(t);
+    });
+    const bw = iw / rows.length, gap = Math.min(2, bw * 0.25);
+    const step = every || Math.ceil(rows.length / Math.max(1, Math.floor(iw / 34)));
+    rows.forEach((r, i) => {
+      const bh = r.value / top * ih, bx = m.l + i * bw + gap / 2, w = Math.max(1, bw - gap), by = m.t + ih - bh;
+      const rad = Math.min(4, w / 2, bh);
+      const p = bh > 0 ? `M${bx},${m.t + ih}V${by + rad}Q${bx},${by} ${bx + rad},${by}H${bx + w - rad}Q${bx + w},${by} ${bx + w},${by + rad}V${m.t + ih}Z` : '';
+      if (p) sv('path', {d: p, fill: color}, svg);
+      const hitR = sv('rect', {x: m.l + i * bw, y: m.t, width: bw, height: ih, fill: 'transparent'}, svg);
+      hitR.addEventListener('mousemove', ev => showTip(ev, `<b>${esc(r.label)}</b><br>${fmtV(r.value)}`));
+      hitR.addEventListener('mouseleave', hideTip);
+      if (i % step === 0) sv('text', {x: m.l + i * bw + bw / 2, y: H - 5, 'text-anchor': 'middle'}, svg).textContent = r.short ?? r.label;
+    });
+    sv('line', {x1: m.l, x2: W - m.r, y1: m.t + ih, y2: m.t + ih, stroke: 'var(--axis)'}, svg);
+    el.appendChild(svg);
+  });
+}
+
+/* ---------- heatmap ngày × giờ ---------- */
+function heatmap(el, matrix, days) {
+  draw(el, el => {
+    const flat = matrix.flat(); const max = Math.max(1, ...flat);
+    const steps = ['--seq0', '--seq1', '--seq2', '--seq3', '--seq4', '--seq5', '--seq6', '--seq7'];
+    const col = v => v === 0 ? 'var(--seq0)' : `var(${steps[Math.min(7, 1 + Math.floor(Math.sqrt(v / max) * 6.999))]})`;
+    const g = h('<div class="heat"></div>');
+    g.appendChild(h('<div></div>'));
+    for (let hh = 0; hh < 24; hh++) g.appendChild(h(`<div class="hl">${hh % 3 === 0 ? hh + 'h' : ''}</div>`));
+    matrix.forEach((row, d) => {
+      g.appendChild(h(`<div>${days[d]}</div>`));
+      row.forEach((v, hh) => {
+        const c = h(`<div class="cell" style="background:${col(v)}"></div>`);
+        c.addEventListener('mousemove', ev => showTip(ev, `<b>${days[d]}, ${hh}:00–${hh}:59</b><br>${fmt(v)} tin nhắn`));
+        c.addEventListener('mouseleave', hideTip);
+        g.appendChild(c);
+      });
+    });
+    el.appendChild(g);
+    const sc = h(`<div class="scale">Ít ${steps.slice(1).map(s => `<span class="sw" style="background:var(${s})"></span>`).join('')} Nhiều · cao nhất ${fmt(max)} tin nhắn/ô</div>`);
+    el.appendChild(sc);
+  });
+}
+
+/* ====================================================================== */
+const O = S.overview, ST = S.storage;
+document.getElementById('title').textContent = `Kho sao lưu Facebook — ${S.owner || ''}`;
+document.getElementById('subtitle').textContent =
+  `Dữ liệu từ ${d10(O.first_activity)} đến ${d10(O.last_activity)} · ${ST.parts} phần tải xuống · cập nhật ${d10(S.generated_at)}`;
+
+/* ---------- Tổng quan ---------- */
+{
+  const s = h(`<section id="overview"><h2>Tổng quan</h2><p class="lead">Những con số chính về tài khoản trong bản sao lưu.</p></section>`);
+  app.appendChild(s);
+  const years = (new Date(O.last_activity) - new Date(O.first_activity)) / 3.156e10;
+  s.appendChild(h(`<div class="hero"><div class="big">${fmt(O.messages)}</div><div class="txt">tin nhắn trong <b>${fmt(O.threads)}</b> cuộc trò chuyện suốt <b>${years.toFixed(1).replace('.', ',')} năm</b>. Bạn đã gửi <b>${fmt(O.sent)}</b> tin (${(O.sent / O.messages * 100).toFixed(0)}%), khoảng <b>${fmt(O.words_sent)}</b> từ. Có tin nhắn trong <b>${fmt(O.active_days)}</b> ngày; chuỗi liền mạch dài nhất <b>${fmt(O.longest_streak)} ngày</b> (kết thúc ${d10(O.longest_streak_end)}).</div></div>`));
+  const k = [
+    ['Cuộc trò chuyện', O.threads, `${fmt(O.group_threads)} nhóm · ${fmt(O.direct_threads)} cá nhân`, null, LIST('threads')],
+    ['Bạn bè', O.friends, `${fmt(O.friends_removed)} đã huỷ kết bạn`, null, LIST('friends')],
+    ['Người theo dõi', O.followers, ''],
+    ['Bài viết', O.posts, 'bài đăng, check-in, ảnh, video', null, LIST('posts')],
+    ['Bình luận', O.comments, `+ ${fmt(O.group_comments)} trong nhóm`, null, LIST('comments')],
+    ['Lượt cảm xúc', O.reactions, 'thích, yêu thích, haha…'],
+    ['Tìm kiếm', O.searches, 'lịch sử tìm kiếm', null, LIST('searches')],
+    ['Trang đã thích', O.pages_liked, '', null, LIST('pages')],
+    ['Nhóm đã tham gia', O.groups_joined, `${fmt(O.group_posts)} bài trong nhóm`, null, LIST('groups')],
+    ['Cuộc gọi', O.calls, `${fmt(O.call_minutes)} phút`],
+    ['Bộ dữ liệu JSON', O.datasets, 'file danh mục khác'],
+    ['Dung lượng gốc', null, fmtB(ST.unique_bytes) + ' sau khi bỏ trùng', fmtB(ST.total_bytes)],
+  ];
+  const g = h('<div class="kpis"></div>');
+  k.forEach(([l, v, n, raw, href]) => g.appendChild(h(`<${href ? `a href="${href}"` : 'div'} class="kpi"><div class="v">${raw ?? fmt(v)}</div><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div></${href ? 'a' : 'div'}>`)));
+  s.appendChild(g);
+}
+
+/* ---------- Tin nhắn ---------- */
+{
+  const g = section('messages', 'Tin nhắn', 'Messenger chiếm phần lớn dữ liệu. <b>Nhấp</b> vào tên cuộc trò chuyện, thanh biểu đồ hoặc một tháng để mở <a href="viewer.html">lịch sử tin nhắn</a> theo đúng thứ tự thời gian; nút <b>Bảng</b> hiện số liệu, mục <a href="#lists">Chi tiết</a> có danh sách đầy đủ.');
+  const byM = S.messages_by_month;
+  const b = card(g, {title: 'Tin nhắn theo tháng', sub: 'Đã gửi so với đã nhận · nhấp vào một tháng để xem cuộc trò chuyện của tháng đó', span: 'c12',
+    table: () => ({cols: [{t: 'Tháng'}, {t: 'Đã gửi', n: 1}, {t: 'Đã nhận', n: 1}], rows: byM.map(r => [r.month, r.sent, r.received]).reverse()})});
+  const seg = h('<div class="seg"><button aria-pressed="true" data-y="0">Tất cả</button><button aria-pressed="false" data-y="5">5 năm</button><button aria-pressed="false" data-y="2">2 năm</button><button aria-pressed="false" data-y="1">12 tháng</button></div>');
+  const legend = h(`<div class="legend"><span><i style="background:var(--s1)"></i>Đã gửi</span><span><i style="background:var(--s2)"></i>Đã nhận</span></div>`);
+  b.before(seg, legend);
+  const plot = document.createElement('div'); b.appendChild(plot);
+  const mp = h('<div class="mpanel" hidden></div>'); b.after(mp);
+  const pickMonth = mon => {
+    const [yy, mm] = mon.split('-'); const r = byM.find(x => x.month === mon) || {sent: 0, received: 0};
+    const ths = (L.month_threads || {})[mon] || [];
+    mp.hidden = false;
+    mp.innerHTML = `<h4>Tháng ${+mm}/${yy} · ${fmt(r.sent + r.received)} tin nhắn (gửi ${fmt(r.sent)}, nhận ${fmt(r.received)})</h4>` +
+      (ths.length ? `<div class="chips">${ths.map(t => `<a href="${V(t.id, mon)}" title="Mở lịch sử từ tháng ${+mm}/${yy}">${esc(who(t.title))}<b>${fmt(t.count)}</b></a>`).join('')}</div>` : '<div class="sub">Không có tin nhắn.</div>');
+  };
+  let range = 0;
+  const idx = live(() => {
+    let rows = byM;
+    if (range) { const [ly, lm] = byM[byM.length - 1].month.split('-').map(Number); const cut = `${ly - range}-${String(lm).padStart(2, '0')}`; rows = byM.filter(r => r.month > cut); }
+    lineChart(plot, rows.map(r => r.month), [
+      {name: 'Đã gửi', color: css('--s1'), values: rows.map(r => r.sent)},
+      {name: 'Đã nhận', color: css('--s2'), values: rows.map(r => r.received)}], {onPick: pickMonth});
+  });
+  seg.querySelectorAll('button').forEach(bt => bt.onclick = () => {
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === bt));
+    range = +bt.dataset.y; renderers[idx]();
+  });
+
+  const tipT = r => `<b>${esc(r.label)}</b><br>${fmt(r.value)} tin nhắn · bạn gửi ${fmt(r.sent)}<br>${fmt(r.media)} media · ${yr(r.first)}–${yr(r.last)}`;
+  const mapT = arr => arr.map(t => ({label: who(t.title), value: t.count, sent: t.sent, media: t.media, first: t.first, last: t.last, img: t.img, href: V(t.id)}));
+  hbar(card(g, {title: 'Nhóm chat sôi nổi nhất', sub: `Theo tổng số tin nhắn · nhấp để đọc · <a href="${LIST('threads', '', 'g')}">xem tất cả ${fmt(S.overview.group_threads)} nhóm</a>`, span: 'c6',
+    table: () => ({cols: [{t: 'Nhóm'}, {t: 'Tin nhắn', n: 1}, {t: 'Bạn gửi', n: 1}, {t: 'Từ'}, {t: 'Đến'}], rows: S.top_groups.map(t => [t.title, t.count, t.sent, d10(t.first), d10(t.last)])})}),
+    mapT(S.top_groups), {avatars: true, tipFn: tipT, lw: '44%'});
+  hbar(card(g, {title: 'Trò chuyện cá nhân nhiều nhất', sub: `Theo tổng số tin nhắn 1-1 · nhấp để đọc · <a href="${LIST('threads', '', 'd')}">xem tất cả ${fmt(S.overview.direct_threads)}</a>`, span: 'c6',
+    table: () => ({cols: [{t: 'Người'}, {t: 'Tin nhắn', n: 1}, {t: 'Bạn gửi', n: 1}, {t: 'Từ'}, {t: 'Đến'}], rows: S.top_direct.map(t => [t.title, t.count, t.sent, d10(t.first), d10(t.last)])})}),
+    mapT(S.top_direct), {avatars: true, tipFn: tipT, lw: '44%'});
+
+  const tot = S.message_types.reduce((a, r) => a + r.count, 0);
+  hbar(card(g, {title: 'Loại tin nhắn', sub: 'Văn bản, ảnh, nhãn dán…', span: 'c4',
+    table: () => ({cols: [{t: 'Loại'}, {t: 'Số lượng', n: 1}], rows: S.message_types.map(r => [LBL.types[r.type] || r.type, r.count])})}),
+    S.message_types.map(r => ({label: LBL.types[r.type] || r.type, value: r.count})),
+    {tipFn: r => `<b>${esc(r.label)}</b><br>${fmt(r.value)} (${(r.value / tot * 100).toFixed(1)}%)`});
+  hbar(card(g, {title: 'Cảm xúc hay dùng trong tin nhắn', sub: 'Reaction trên tin nhắn (mọi người)', span: 'c4',
+    table: () => ({cols: [{t: 'Emoji'}, {t: 'Lượt', n: 1}], rows: S.message_emojis.map(r => [r.emoji, r.count])})}),
+    S.message_emojis.map(r => ({label: r.emoji, value: r.count})), {lw: '22%'});
+  hbar(card(g, {title: 'Phân loại hộp thư', sub: 'Số cuộc trò chuyện theo thư mục', span: 'c4',
+    table: () => ({cols: [{t: 'Thư mục'}, {t: 'Cuộc trò chuyện', n: 1}], rows: S.thread_kinds.map(r => [LBL.kinds[r.kind] || r.kind, r.count])})}),
+    S.thread_kinds.map(r => ({label: LBL.kinds[r.kind] || r.kind, value: r.count, href: LIST('threads', '', r.kind)})));
+  hbar(card(g, {title: 'Người nhắn cho bạn nhiều nhất', sub: `Tính trên mọi cuộc trò chuyện · nhấp để xem các cuộc trò chuyện có người đó · <a href="${LIST('senders')}">tất cả ${fmt((L.senders || []).length)} người</a>`, span: 'c6',
+    table: () => ({cols: [{t: 'Người gửi'}, {t: 'Tin nhắn', n: 1}], rows: S.top_senders.map(r => [who(r.name), r.count])})}),
+    S.top_senders.map(r => ({label: who(r.name), value: r.count, href: r.name ? LIST('threads', r.name) : null})), {alt: true, lw: '40%'});
+  const days = (L.days || S.busiest_days).slice(0, 10);
+  const bd = card(g, {title: 'Những ngày nhắn tin nhiều nhất', sub: `Nhấp để mở cuộc trò chuyện sôi nổi nhất ngày đó · <a href="${LIST('days')}">xem 200 ngày</a>`, span: 'c6'});
+  hbar(bd, days.map(r => ({label: d10(r.day) + ' · ' + wd(r.day), value: r.count, threads: r.threads || [], href: r.threads && r.threads[0] ? V(r.threads[0].id, r.day) : null})),
+    {lw: '34%', tipFn: r => `<b>${esc(r.label)}</b> · ${fmt(r.value)} tin nhắn<br>` + r.threads.map(t => `${esc(who(t.title))}: ${fmt(t.count)}`).join('<br>')});
+}
+
+/* ---------- Thói quen ---------- */
+{
+  const g = section('habits', 'Thói quen', 'Bạn thường nhắn tin vào lúc nào trong tuần (giờ Việt Nam, UTC+' + S.tz_hours + ').');
+  const b = card(g, {title: 'Bản đồ nhiệt: ngày trong tuần × giờ', sub: 'Màu đậm hơn = nhiều tin nhắn hơn', span: 'c12',
+    table: () => ({cols: [{t: 'Ngày'}, ...Array.from({length: 24}, (_, i) => ({t: i + 'h', n: 1}))], rows: S.heatmap.all.map((r, i) => [S.heatmap.days[i], ...r])})});
+  const seg = h('<div class="seg"><button aria-pressed="true" data-k="all">Tất cả tin nhắn</button><button aria-pressed="false" data-k="me">Chỉ tin bạn gửi</button></div>');
+  b.before(seg);
+  const plot = document.createElement('div'); b.appendChild(plot);
+  let key = 'all';
+  const idx = live(() => heatmap(plot, S.heatmap[key], S.heatmap.days));
+  seg.querySelectorAll('button').forEach(bt => bt.onclick = () => {
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === bt)); key = bt.dataset.k; renderers[idx]();
+  });
+  const hours = Array(24).fill(0); S.heatmap.me.forEach(r => r.forEach((v, i) => hours[i] += v));
+  vbar(card(g, {title: 'Tin bạn gửi theo giờ', sub: 'Cộng dồn mọi ngày', span: 'c6'}), hours.map((v, i) => ({label: `${i}:00–${i}:59`, short: i % 3 ? '' : i + 'h', value: v})), {height: 170, every: 1});
+  const wd = S.heatmap.me.map(r => r.reduce((a, b) => a + b, 0));
+  vbar(card(g, {title: 'Tin bạn gửi theo thứ', sub: 'Thứ Hai → Chủ nhật', span: 'c6'}), wd.map((v, i) => ({label: S.heatmap.days[i], value: v})), {height: 170, every: 1});
+}
+
+/* ---------- Mạng xã hội ---------- */
+{
+  const g = section('social', 'Mạng xã hội', 'Hoạt động trên Facebook theo từng năm — mỗi ô một chỉ số, cùng trục thời gian để dễ so sánh.');
+  const wrap = h('<div class="c12"><div class="sm"></div></div>'); g.appendChild(wrap);
+  const sm = wrap.firstChild;
+  const years = S.yearly.map(r => r.year); const y0 = Math.min(...years), y1 = Math.max(...years);
+  const full = []; for (let y = y0; y <= y1; y++) full.push(S.yearly.find(r => r.year === y) || {year: y});
+  Object.keys(LBL.yearly).forEach(k => {
+    const total = full.reduce((a, r) => a + (r[k] || 0), 0);
+    if (!total) return;
+    const c = h(`<div class="card"><h3>${LBL.yearly[k]}</h3><div class="total">${fmt(total)}</div><div class="body"></div></div>`);
+    sm.appendChild(c);
+    vbar(c.querySelector('.body'), full.map(r => ({label: `${LBL.yearly[k]} năm ${r.year}`, short: String(r.year).slice(2), value: r[k] || 0})), {height: 120});
+  });
+  hbar(card(g, {title: 'Kiểu cảm xúc bạn đã bày tỏ', sub: 'Trên bài viết, ảnh, bình luận', span: 'c5',
+    table: () => ({cols: [{t: 'Cảm xúc'}, {t: 'Lượt', n: 1}], rows: S.fb_reactions.map(r => [LBL.react[r.reaction] || r.reaction, r.count])})}),
+    S.fb_reactions.map(r => ({label: LBL.react[r.reaction] || r.reaction, value: r.count})), {lw: '36%'});
+  hbar(card(g, {title: 'Từ khoá tìm kiếm nhiều nhất', sub: 'Lịch sử tìm kiếm trên Facebook', span: 'c7',
+    table: () => ({cols: [{t: 'Từ khoá'}, {t: 'Lượt', n: 1}], rows: S.top_searches.map(r => [r.term, r.count])})}),
+    S.top_searches.map(r => ({label: r.term, value: r.count, href: LIST('searches', r.term)})), {lw: '45%'});
+}
+
+/* ---------- Đăng nhập ---------- */
+{
+  const L = S.logins;
+  const g = section('security', 'Đăng nhập & bảo mật', 'Tóm tắt từ nhật ký hoạt động tài khoản — giúp phát hiện đăng nhập lạ.');
+  hbar(card(g, {title: 'Thành phố', sub: 'Theo nhật ký hoạt động', span: 'c4', table: () => ({cols: [{t: 'Thành phố'}, {t: 'Lượt', n: 1}], rows: L.cities.map(r => [r.name, r.count])})}), L.cities.map(r => ({label: r.name, value: r.count, href: LIST('logins', r.name)})));
+  hbar(card(g, {title: 'Thiết bị / hệ điều hành', sub: 'Suy ra từ user-agent', span: 'c4', table: () => ({cols: [{t: 'Thiết bị'}, {t: 'Lượt', n: 1}], rows: L.devices.map(r => [r.name, r.count])})}), L.devices.map(r => ({label: r.name, value: r.count})));
+  hbar(card(g, {title: 'Loại hành động', sub: 'Đăng nhập, đổi mật khẩu…', span: 'c4', table: () => ({cols: [{t: 'Hành động'}, {t: 'Lượt', n: 1}], rows: L.actions.map(r => [r.name, r.count])})}), L.actions.map(r => ({label: r.name, value: r.count})), {lw: '50%'});
+}
+
+/* ---------- Lưu trữ ---------- */
+{
+  const g = section('storage', 'Lưu trữ', 'Bản tải xuống gồm nhiều phần; một số file bị lặp lại ở mọi phần. Số liệu dưới đây giúp ước lượng dung lượng thật cần sao lưu.');
+  const z = ST.zip_archive || {};
+  const k = h('<div class="c12 kpis"></div>');
+  [['Tổng trên đĩa (đã giải nén)', fmtB(ST.total_bytes), `${fmt(ST.total_files)} file`],
+   ['Dữ liệu thật (bỏ trùng)', fmtB(ST.unique_bytes), `${fmt(ST.unique_files)} file duy nhất`],
+   ['Lãng phí do trùng lặp', fmtB(ST.duplicate_bytes), `${fmt(ST.duplicate_copies)} bản sao thừa`],
+   ['File .zip gốc', z.count ? fmtB(z.bytes) : '—', z.count ? `${z.count} file trong "New folder"` : 'không thấy'],
+  ].forEach(([l, v, n]) => k.appendChild(h(`<div class="kpi"><div class="v">${v}</div><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div></div>`)));
+  g.appendChild(k);
+  hbar(card(g, {title: 'Dung lượng theo loại media', sub: 'Đã bỏ trùng', span: 'c4', table: () => ({cols: [{t: 'Loại'}, {t: 'File', n: 1}, {t: 'MB', n: 1}], rows: ST.by_kind.map(r => [LBL.media[r.kind] || r.kind, r.files, r.bytes / 1e6])})}),
+    ST.by_kind.map(r => ({label: LBL.media[r.kind] || r.kind, value: r.bytes, files: r.files})), {fmtV: fmtB, tipFn: r => `<b>${esc(r.label)}</b><br>${fmtB(r.value)} · ${fmt(r.files)} file`});
+  hbar(card(g, {title: 'Định dạng chiếm nhiều chỗ nhất', sub: 'Theo phần mở rộng file', span: 'c4', table: () => ({cols: [{t: 'Định dạng'}, {t: 'File', n: 1}, {t: 'MB', n: 1}], rows: ST.by_ext.map(r => [r.ext, r.files, r.bytes / 1e6])})}),
+    ST.by_ext.map(r => ({label: r.ext, value: r.bytes, files: r.files})), {fmtV: fmtB, lw: '25%', tipFn: r => `<b>${esc(r.label)}</b><br>${fmtB(r.value)} · ${fmt(r.files)} file`});
+  hbar(card(g, {title: 'Theo khu vực dữ liệu', sub: 'Thư mục cấp 1–2', span: 'c4', table: () => ({cols: [{t: 'Khu vực'}, {t: 'File', n: 1}, {t: 'MB', n: 1}], rows: ST.by_area.map(r => [r.area, r.files, r.bytes / 1e6])})}),
+    ST.by_area.map(r => ({label: r.area.replace('your_facebook_activity/', ''), value: r.bytes, files: r.files})), {fmtV: fmtB, lw: '46%', tipFn: r => `<b>${esc(r.label)}</b><br>${fmtB(r.value)} · ${fmt(r.files)} file`});
+  vbar(card(g, {title: 'Dung lượng từng phần tải xuống', sub: `${ST.parts} phần · nhãn là mã cuối của tên thư mục`, span: 'c12', table: () => ({cols: [{t: 'Phần'}, {t: 'File', n: 1}, {t: 'MB', n: 1}], rows: ST.per_part.map(r => [r.name, r.files, r.bytes / 1e6])})}),
+    ST.per_part.map(r => ({label: `${r.name} · ${fmt(r.files)} file`, short: r.name.slice(0, 4), value: r.bytes})), {height: 180, fmtV: fmtB, axisFmt: fmtB, every: 1});
+}
+
+/* ====================== MỞ RỘNG (fbvault_plus) ====================== */
+const IN = S.insights || null;
+if (IN) {
+  const SM = IN.summary || {};
+  /* ---------- Bạn bè thân thiết ---------- */
+  {
+    const g = section('people', 'Bạn bè & mức độ thân thiết', 'Ghép danh sách bạn bè với lịch sử Messenger: ai là người bạn trò chuyện nhiều nhất, ai kết bạn rồi chưa từng nhắn câu nào. Nhấp tên để đọc cuộc trò chuyện.');
+    const C = IN.closeness || [];
+    const fr = C.filter(r => r.friend);
+    const talked = fr.filter(r => r.all > 0).length;
+    const k = h('<div class="c12 kpis"></div>');
+    [['Bạn bè từng nhắn tin với bạn', talked, `${fr.length ? Math.round(talked / fr.length * 100) : 0}% trong ${fmt(fr.length)} bạn`],
+     ['Bạn bè "im lặng"', SM.silent_friends, 'chưa từng gửi tin nào cho bạn'],
+     ['Lượt bạn ghé trang cá nhân', SM.profile_visits, `${fmt((IN.profile_visits || []).length)} trang/người khác nhau`],
+     ['Lời mời kết bạn', SM.friend_requests_in, `nhận · đã gửi ${fmt(SM.friend_requests_out)}`],
+     ['Lượt chọc (poke)', SM.pokes, ''],
+     ['Cảm xúc trên tin (story)', SM.story_reactions, ''],
+    ].forEach(([l, v, n]) => k.appendChild(h(`<div class="kpi"><div class="v">${fmt(v)}</div><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div></div>`)));
+    g.appendChild(k);
+    const best = C.filter(r => r.direct > 0).sort((a, b) => b.direct - a.direct).slice(0, 15);
+    hbar(card(g, {title: 'Bạn thân trên Messenger', sub: `Xếp theo tin nhắn 1-1 · <a href="${LIST('closeness')}">bảng đầy đủ</a>`, span: 'c6',
+      table: () => ({cols: [{t: 'Tên'}, {t: 'Tin 1-1', n: 1}, {t: 'Bạn gửi', n: 1}, {t: 'Kết bạn'}], rows: best.map(r => [r.name, r.direct, r.sent, r.friend ? d10(r.since) : 'không còn là bạn'])})}),
+      best.map(r => ({label: r.name + (r.friend ? '' : ' ⚠'), value: r.direct, sent: r.sent, r, href: r.id ? V(r.id) : null})),
+      {lw: '42%', tipFn: x => `<b>${esc(x.r.name)}</b><br>${fmt(x.r.direct)} tin 1-1 · bạn gửi ${fmt(x.r.sent)}<br>${x.r.friend ? 'Bạn bè từ ' + d10(x.r.since) : 'Không có trong danh sách bạn bè' + (x.r.removed ? ' (huỷ ' + d10(x.r.removed) + ')' : '')}<br>Lần nhắn gần nhất: ${d10(x.r.last)}`});
+    const fy = IN.friends_by_year || [];
+    vbar(card(g, {title: 'Bạn bè mới theo năm', sub: 'Năm kết bạn của những người còn trong danh sách', span: 'c6'}),
+      fy.map(r => ({label: `${r.year}: ${fmt(r.count)} bạn`, short: String(r.year).slice(2), value: r.count})), {height: 210, every: 1});
+    hbar(card(g, {title: 'Trang cá nhân bạn hay ghé', sub: `Theo nhật ký Facebook · <a href="${LIST('visits')}">tất cả</a>`, span: 'c4'}),
+      (IN.profile_visits || []).slice(0, 12).map(r => ({label: r.name, value: r.count})), {lw: '50%', alt: true});
+    hbar(card(g, {title: 'Nhóm & sự kiện hay ghé', sub: `<a href="${LIST('gvisits')}">tất cả</a>`, span: 'c4'}),
+      (IN.group_visits || []).slice(0, 12).map(r => ({label: r.name, value: r.count})), {lw: '50%'});
+    hbar(card(g, {title: 'Bạn hay thả cảm xúc tin (story) của ai', sub: (IN.story_emojis || []).map(e => `${e.emoji} ${fmt(e.count)}`).join(' · '), span: 'c4'}),
+      (IN.story_authors || []).slice(0, 12).map(r => ({label: r.name, value: r.count})), {lw: '50%', alt: true});
+  }
+
+  /* ---------- Quảng cáo & quyền riêng tư ---------- */
+  {
+    const g = section('privacy', 'Quảng cáo & quyền riêng tư', 'Những gì Meta biết về bạn để nhắm quảng cáo: nhà quảng cáo có danh sách chứa bạn, sở thích được gán, và ứng dụng/website bên ngoài gửi hoạt động của bạn về Meta.');
+    const k = h('<div class="c12 kpis"></div>');
+    [['Nhà quảng cáo có dữ liệu của bạn', SM.advertisers, 'đã tải lên/dùng danh sách chứa bạn', LIST('advertisers')],
+     ['Sở thích quảng cáo được gán', SM.interests, 'chủ đề Meta suy ra', LIST('interests')],
+     ['Quảng cáo đã xem (gần đây)', SM.ads_viewed, '', LIST('adsviewed')],
+     ['Ứng dụng/web gửi dữ liệu về Meta', SM.off_meta, `${fmt(SM.off_meta_events)} sự kiện`, LIST('offmeta')],
+     ['Ứng dụng đã kết nối Facebook', SM.apps, 'đăng nhập bằng Facebook', LIST('apps')],
+     ['Phiên đăng nhập đang mở', SM.active_sessions, 'thiết bị còn đăng nhập', LIST('sessions')],
+    ].forEach(([l, v, n, href]) => k.appendChild(h(`<a class="kpi" href="${href}"><div class="v">${fmt(v)}</div><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div></a>`)));
+    g.appendChild(k);
+    if (SM.active_sessions > 5) g.appendChild(h(`<div class="c12 note">🔐 Bạn đang có <b>${fmt(SM.active_sessions)}</b> phiên đăng nhập còn hoạt động. Hãy xem <a href="${LIST('sessions')}">danh sách</a> và đăng xuất các thiết bị lạ trong <i>Cài đặt › Trung tâm tài khoản › Mật khẩu và bảo mật › Nơi bạn đã đăng nhập</i>.</div>`));
+    hbar(card(g, {title: 'Ứng dụng/website gửi nhiều hoạt động nhất', sub: 'Hoạt động ngoài các công nghệ của Meta', span: 'c6',
+      table: () => ({cols: [{t: 'Ứng dụng/website'}, {t: 'Sự kiện', n: 1}, {t: 'Gần nhất'}], rows: (IN.off_meta || []).slice(0, 50).map(r => [r.name, r.events, d10(r.last)])})}),
+      (IN.off_meta || []).slice(0, 15).map(r => ({label: r.name, value: r.events, r, href: LIST('offmeta', r.name)})),
+      {lw: '46%', tipFn: x => `<b>${esc(x.r.name)}</b><br>${fmt(x.r.events)} sự kiện · ${d10(x.r.first)} → ${d10(x.r.last)}${x.r.types ? '<br>' + esc(x.r.types) : ''}`});
+    const ints = IN.interests || [];
+    const ic = card(g, {title: 'Sở thích Meta gán cho bạn', sub: `${fmt(ints.length)} chủ đề · dùng để chọn quảng cáo hiển thị`, span: 'c6'});
+    ic.appendChild(h(`<div class="chips" style="max-height:330px;overflow:auto">${ints.slice(0, 300).map(t => `<a href="${LIST('interests', t)}">${esc(t)}</a>`).join('')}</div>`));
+    const cats = IN.categories || [];
+    if (cats.length) {
+      const cc = card(g, {title: 'Nhóm đối tượng khác bạn được xếp vào', sub: `${fmt(cats.length)} nhóm`, span: 'c6'});
+      cc.appendChild(h(`<div class="chips" style="max-height:220px;overflow:auto">${cats.map(t => `<a>${esc(t)}</a>`).join('')}</div>`));
+    }
+    const ai = (IN.adv_interacted || []).filter(r => r.name);
+    if (ai.length) {
+      const c = card(g, {title: 'Quảng cáo bạn đã bấm vào / tương tác', sub: `${fmt(ai.length)} mục gần nhất`, span: 'c6'});
+      c.appendChild(h(`<div class="tablewrap" style="max-height:230px;margin:0"><table><tbody>${ai.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(r => `<tr><td>${esc(r.name)}</td><td class="n">${d10(r.date)}</td></tr>`).join('')}</tbody></table></div>`));
+    }
+  }
+
+  /* ---------- Thời gian dùng Facebook ---------- */
+  {
+    const T = IN.time_spent || {days: [], hours: []};
+    const g = section('fbtime', 'Thời gian dùng Facebook', `Theo nhật ký phiên sử dụng Facebook lưu lại (thường chỉ giữ một khoảng ngắn gần nhất; phiên trên nhiều thiết bị cùng lúc có thể chồng nhau): ${fmt(T.sessions)} phiên, tổng khoảng <b>${fmt(SM.fb_minutes / 60)} giờ</b>.`);
+    const dd = T.days.slice(-120);
+    if (dd.length) {
+      const avg = dd.reduce((a, r) => a + r.minutes, 0) / dd.length;
+      vbar(card(g, {title: 'Số phút mỗi ngày', sub: `${dd.length} ngày gần nhất có dữ liệu · trung bình ${fmt(avg)} phút/ngày`, span: 'c8',
+        table: () => ({cols: [{t: 'Ngày'}, {t: 'Phút', n: 1}], rows: dd.map(r => [d10(r.day), r.minutes]).reverse()})}),
+        dd.map(r => ({label: `${d10(r.day)} · ${wd(r.day)}: ${fmt(r.minutes)} phút`, short: r.day.slice(8) === '01' ? r.day.slice(5, 7) + '/' + r.day.slice(2, 4) : '', value: r.minutes})), {height: 200, every: 1});
+      vbar(card(g, {title: 'Giờ hay lướt Facebook', sub: 'Tổng số phút theo giờ bắt đầu phiên', span: 'c4'}),
+        T.hours.map((v, i) => ({label: `${i}:00–${i}:59: ${fmt(v)} phút`, short: i % 3 ? '' : i + 'h', value: v})), {height: 200, every: 1, color: 'var(--s2)'});
+    } else g.appendChild(h('<div class="c12 note">Không có dữ liệu thời gian sử dụng.</div>'));
+    hbar(card(g, {title: 'Trang web bạn mở từ Facebook', sub: `${fmt(SM.links)} liên kết · <a href="${LIST('links')}">xem tất cả</a>`, span: 'c6'}),
+      (IN.link_domains || []).map(r => ({label: r.name, value: r.count, href: LIST('links', r.name)})), {lw: '46%'});
+    const gm = IN.games || [];
+    if (gm.length) {
+      const c = card(g, {title: 'Game tức thì (Instant Games) đã chơi', sub: `${fmt(gm.length)} game · mới chơi gần đây trước`, span: 'c6'});
+      c.appendChild(h(`<div class="tablewrap" style="max-height:300px;margin:0"><table><tbody>${gm.map(r => `<tr><td>🎮 ${esc(r.name)}</td><td class="n">${r.played ? d10(r.played) : '—'}</td></tr>`).join('')}</tbody></table></div>`));
+    }
+  }
+
+  /* ---------- Hoạt động khác ---------- */
+  {
+    const g = section('more', 'Sự kiện, mục đã lưu & Marketplace', 'Những mảnh nhỏ khác trong bản tải xuống.');
+    const k = h('<div class="c12 kpis"></div>');
+    [['Sự kiện đã phản hồi', SM.events, '', LIST('events')], ['Mục đã lưu', SM.saved, '', LIST('saved')],
+     ['Món đã đăng bán', SM.sold, 'Marketplace', LIST('sold')], ['Trang & người đang theo dõi', SM.follows, '', null],
+    ].forEach(([l, v, n, href]) => k.appendChild(h(`<${href ? `a href="${href}"` : 'div'} class="kpi"><div class="v">${fmt(v)}</div><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div></${href ? 'a' : 'div'}>`)));
+    g.appendChild(k);
+    const ev = (IN.events || []).slice(0, 8);
+    if (ev.length) {
+      const c = card(g, {title: 'Sự kiện gần đây', sub: `<a href="${LIST('events')}">tất cả ${fmt(SM.events)}</a>`, span: 'c6'});
+      c.appendChild(h(`<table><tbody>${ev.map(e => `<tr><td>${esc(e.name)}</td><td class="muted">${esc(e.status)}</td><td class="n">${d10(e.start)}</td></tr>`).join('')}</tbody></table>`));
+    }
+    const sv2 = (IN.saved || []).slice(0, 8);
+    if (sv2.length) {
+      const c = card(g, {title: 'Mục đã lưu gần đây', sub: `<a href="${LIST('saved')}">tất cả ${fmt(SM.saved)}</a>`, span: 'c6'});
+      c.appendChild(h(`<table><tbody>${sv2.map(e => `<tr><td>${esc(e.name || e.title)}</td><td class="n">${d10(e.date)}</td></tr>`).join('')}</tbody></table>`));
+    }
+  }
+}
+
+/* ---------- Danh sách chi tiết ---------- */
+function dataTable(el, {cols, rows, sort, dir = -1, page = 50, ph = 'Lọc (không cần dấu)…', extra, name = 'du_lieu'}) {
+  const st = {q: '', x: '', sort, dir, p: 0};
+  const box = h(`<div class="dt"><div class="dtbar"><input type="search" placeholder="${esc(ph)}">${extra ? `<select>${extra.options.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>` : ''}<span class="cnt"></span><button class="csv" title="Tải bảng (đã lọc) dạng CSV, mở được bằng Excel">⬇ CSV</button></div><div class="dtw"></div><div class="pg"><button class="prev">‹ Trước</button><span class="pi"></span><button class="next">Sau ›</button><select class="ps"><option>50</option><option>100</option><option>500</option><option value="100000">Tất cả</option></select></div></div>`);
+  el.appendChild(box);
+  const inp = box.querySelector('input'), sel = box.querySelector('.dtbar select'), wrap = box.querySelector('.dtw');
+  const folded = rows.map(r => fold(cols.map(c => c.s ? c.s(r) : r[c.k]).join(' ')));
+  const val = (c, r) => c.v ? c.v(r) : r[c.k];
+  let idx = [];
+  const compute = () => {
+    const q = fold(st.q.trim());
+    idx = [];
+    for (let i = 0; i < rows.length; i++) if ((!q || folded[i].includes(q)) && (!extra || !st.x || extra.test(rows[i], st.x))) idx.push(i);
+    const c = cols.find(c => c.k === st.sort);
+    if (c) idx.sort((a, b) => {
+      const A = val(c, rows[a]), B = val(c, rows[b]);
+      if (A == null || A === '') return 1; if (B == null || B === '') return -1;
+      return (typeof A === 'number' ? A - B : String(A).localeCompare(String(B), 'vi')) * st.dir;
+    });
+  };
+  const paint = () => {
+    const pages = Math.max(1, Math.ceil(idx.length / page));
+    st.p = Math.min(st.p, pages - 1);
+    const sl = idx.slice(st.p * page, st.p * page + page);
+    wrap.innerHTML = `<table><thead><tr>${cols.map(c => `<th data-k="${c.k}" class="${c.n ? 'n' : ''} ${st.sort === c.k ? 'on' + (st.dir > 0 ? ' asc' : '') : ''}">${esc(c.t)}</th>`).join('')}</tr></thead><tbody>${sl.map(i => { const r = rows[i]; return `<tr>${cols.map(c => `<td class="${c.n ? 'n' : ''} ${c.cls || ''}">${c.f ? c.f(r) : c.n ? fmt(r[c.k]) : esc(r[c.k] ?? '')}</td>`).join('')}</tr>`; }).join('')}</tbody></table>`;
+    box.querySelector('.cnt').textContent = `${fmt(idx.length)} / ${fmt(rows.length)} dòng`;
+    box.querySelector('.pi').textContent = `Trang ${st.p + 1} / ${pages}`;
+    box.querySelector('.prev').disabled = st.p === 0; box.querySelector('.next').disabled = st.p >= pages - 1;
+    wrap.querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = cols.find(c => c.k === k).n ? -1 : 1; } compute(); paint(); });
+  };
+  let t; inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { st.q = inp.value; st.p = 0; compute(); paint(); }, 150); };
+  if (sel) sel.onchange = () => { st.x = sel.value; st.p = 0; compute(); paint(); };
+  box.querySelector('.prev').onclick = () => { st.p--; paint(); wrap.scrollTop = 0; };
+  box.querySelector('.next').onclick = () => { st.p++; paint(); wrap.scrollTop = 0; };
+  box.querySelector('.ps').onchange = e => { page = +e.target.value; st.p = 0; paint(); };
+  box.querySelector('.csv').onclick = () => {
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [cols.map(c => q(c.t)).join(',')].concat(idx.map(i => cols.map(c => q(c.csv ? c.csv(rows[i]) : rows[i][c.k])).join(',')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+    a.download = name + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  compute(); paint();
+  return {set(q, x) { inp.value = st.q = q || ''; if (sel) sel.value = st.x = x || ''; st.p = 0; compute(); paint(); }};
+}
+{
+  const s = h(`<section id="lists"><h2>Danh sách chi tiết</h2><p class="lead">Toàn bộ dữ liệu dạng bảng: lọc không cần dấu, nhấp tiêu đề cột để sắp xếp, tải CSV. Tên cuộc trò chuyện và ngày đều là liên kết mở <a href="viewer.html">lịch sử tin nhắn</a>.</p><div class="tabs"></div><div class="card"><div class="tabbody"></div></div></section>`);
+  app.appendChild(s);
+  const tabsEl = s.querySelector('.tabs'), body = s.querySelector('.tabbody');
+  const av = r => r.img ? `<img class="av" loading="lazy" src="${r.img}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'?'}))">` : `<span class="av">${esc((r.title || '?').trim().charAt(0).toUpperCase())}</span>`;
+  const tlinks = (ths, d) => (ths || []).map(t => `<a href="${V(t.id, d)}">${esc(who(t.title))}</a> <span class="muted">(${fmt(t.count)})</span>`).join(' · ');
+  const kindOpts = [['', 'Tất cả loại'], ['g', 'Nhóm'], ['d', 'Cá nhân'], ...Object.entries(LBL.kinds)];
+  const byMonth = (S.messages_by_month || []).map(r => ({...r, total: r.sent + r.received, threads: (L.month_threads || {})[r.month] || []})).reverse();
+  const TABS = [
+    {id: 'threads', t: 'Cuộc trò chuyện', rows: L.threads, sort: 'count', extra: {options: kindOpts, test: (r, x) => x === 'g' ? r.g : x === 'd' ? !r.g : r.kind === x}, cols: [
+      {t: 'Cuộc trò chuyện', k: 'title', s: r => r.title + ' ' + r.people, f: r => `${av(r)}<a href="${V(r.id)}" title="${esc(r.people)}">${esc(who(r.title))}</a>`},
+      {t: 'Loại', k: 'kind', f: r => `${r.g ? 'Nhóm' : 'Cá nhân'} <span class="muted">· ${esc(LBL.kinds[r.kind] || r.kind)}</span>`},
+      {t: 'Thành viên', k: 'members', n: 1}, {t: 'Tin nhắn', k: 'count', n: 1}, {t: 'Bạn gửi', k: 'sent', n: 1}, {t: 'Media', k: 'media', n: 1},
+      {t: 'Bắt đầu', k: 'first', f: r => r.first ? `<a href="${V(r.id)}">${d10(r.first)}</a>` : '—', csv: r => r.first},
+      {t: 'Gần nhất', k: 'last', f: r => r.last ? `<a href="${V(r.id, r.last.slice(0, 10))}">${d10(r.last)}</a>` : '—', csv: r => r.last}]},
+    {id: 'senders', t: 'Người nhắn tin', rows: L.senders, sort: 'count', cols: [
+      {t: 'Người gửi', k: 'name', f: r => `<a href="${LIST('threads', r.name)}">${esc(who(r.name))}</a>${r.me ? ' <span class="muted">(bạn)</span>' : ''}`},
+      {t: 'Tin nhắn', k: 'count', n: 1}, {t: 'Số cuộc trò chuyện', k: 'threads', n: 1},
+      {t: 'Tin đầu tiên', k: 'first', f: r => dtm(r.first)}, {t: 'Tin gần nhất', k: 'last', f: r => dtm(r.last)}]},
+    {id: 'months', t: 'Theo tháng', rows: byMonth, sort: 'month', cols: [
+      {t: 'Tháng', k: 'month', f: r => r.month.split('-').reverse().join('/')}, {t: 'Đã gửi', k: 'sent', n: 1}, {t: 'Đã nhận', k: 'received', n: 1}, {t: 'Tổng', k: 'total', n: 1},
+      {t: 'Cuộc trò chuyện sôi nổi (nhấp để đọc tháng đó)', k: 'threads', cls: 'wrap', s: r => r.threads.map(t => t.title).join(' '), v: r => r.threads.length, f: r => tlinks(r.threads, r.month), csv: r => r.threads.map(t => `${t.title} (${t.count})`).join('; ')}]},
+    {id: 'days', t: 'Ngày sôi nổi', rows: L.days, sort: 'count', cols: [
+      {t: 'Ngày', k: 'day', f: r => `${d10(r.day)} · ${wd(r.day)}`}, {t: 'Tin nhắn', k: 'count', n: 1},
+      {t: 'Cuộc trò chuyện (nhấp để đọc đúng ngày đó)', k: 'threads', cls: 'wrap', s: r => r.threads.map(t => t.title).join(' '), v: r => r.threads.length, f: r => tlinks(r.threads, r.day), csv: r => r.threads.map(t => `${t.title} (${t.count})`).join('; ')}]},
+    {id: 'posts', t: 'Bài viết', rows: L.posts, sort: 'date', cols: [
+      {t: 'Ngày', k: 'date', f: r => dtm(r.date)}, {t: 'Tiêu đề', k: 'title', cls: 'wrap'}, {t: 'Nội dung', k: 'text', cls: 'wrap'}, {t: 'Ảnh/video', k: 'media', n: 1}]},
+    {id: 'comments', t: 'Bình luận', rows: L.comments, sort: 'date', cols: [
+      {t: 'Ngày', k: 'date', f: r => dtm(r.date)}, {t: 'Ngữ cảnh', k: 'title', cls: 'wrap'}, {t: 'Bình luận', k: 'text', cls: 'wrap'}]},
+    {id: 'friends', t: 'Bạn bè', rows: L.friends, sort: 'date', cols: [
+      {t: 'Tên', k: 'name', f: r => `<a href="${LIST('threads', r.name)}" title="Tìm cuộc trò chuyện với người này">${esc(r.name)}</a>`}, {t: 'Ngày kết bạn', k: 'date', f: r => d10(r.date)}]},
+    {id: 'removed', t: 'Đã huỷ kết bạn', rows: L.removed, sort: 'date', cols: [
+      {t: 'Tên', k: 'name', f: r => `<a href="${LIST('threads', r.name)}">${esc(r.name)}</a>`}, {t: 'Ngày huỷ', k: 'date', f: r => d10(r.date)}]},
+    {id: 'pages', t: 'Trang đã thích', rows: L.pages, sort: 'date', cols: [
+      {t: 'Trang', k: 'name', f: r => r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>` : esc(r.name)}, {t: 'Ngày thích', k: 'date', f: r => d10(r.date)}]},
+    {id: 'groups', t: 'Nhóm đã tham gia', rows: L.groups, sort: 'date', cols: [
+      {t: 'Nhóm', k: 'name', cls: 'wrap'}, {t: 'Ngày tham gia', k: 'date', f: r => d10(r.date)}]},
+    {id: 'searches', t: 'Tìm kiếm', rows: L.searches, sort: 'count', cols: [
+      {t: 'Từ khoá', k: 'term'}, {t: 'Số lần', k: 'count', n: 1}, {t: 'Lần cuối', k: 'last', f: r => dtm(r.last)}]},
+    {id: 'logins', t: 'Đăng nhập & bảo mật', rows: L.logins, sort: 'time', cols: [
+      {t: 'Thời gian', k: 'time', f: r => dtm(r.time)}, {t: 'Hành động', k: 'action'}, {t: 'Thành phố', k: 'city'}, {t: 'Quốc gia', k: 'country'},
+      {t: 'IP', k: 'ip'}, {t: 'Thiết bị', k: 'device', s: r => r.device + ' ' + r.ua, f: r => `<span title="${esc(r.ua)}">${esc(r.device)}</span>`, csv: r => r.ua}]},
+    {id: 'emojis', t: 'Emoji trong tin nhắn', rows: L.emojis, sort: 'count', cols: [{t: 'Emoji', k: 'emoji'}, {t: 'Lượt', k: 'count', n: 1}]},
+    ...(IN ? [
+    {id: 'closeness', t: 'Bạn thân', rows: IN.closeness, sort: 'direct', extra: {options: [['', 'Tất cả'], ['f', 'Còn là bạn bè'], ['n', 'Không còn là bạn'], ['s', 'Bạn bè chưa từng nhắn']], test: (r, x) => x === 'f' ? r.friend : x === 'n' ? !r.friend : x === 's' ? r.friend && !r.all : true}, cols: [
+      {t: 'Tên', k: 'name', f: r => r.id ? `<a href="${V(r.id)}">${esc(r.name)}</a>` : esc(r.name)},
+      {t: 'Bạn bè từ', k: 'since', f: r => r.friend ? d10(r.since) : `<span class="muted">không${r.removed ? ' (huỷ ' + d10(r.removed) + ')' : ''}</span>`, csv: r => r.since},
+      {t: 'Tin 1-1', k: 'direct', n: 1}, {t: 'Bạn gửi (1-1)', k: 'sent', n: 1}, {t: 'Tin người đó gửi (mọi nơi)', k: 'all', n: 1}, {t: 'Số cuộc trò chuyện chung', k: 'threads', n: 1},
+      {t: 'Tin đầu', k: 'first', f: r => d10(r.first)}, {t: 'Tin gần nhất', k: 'last', f: r => d10(r.last)}]},
+    {id: 'visits', t: 'Trang đã ghé', rows: IN.profile_visits, sort: 'count', cols: [{t: 'Tên', k: 'name'}, {t: 'Lượt', k: 'count', n: 1}, {t: 'Gần nhất', k: 'last', f: r => dtm(r.last)}]},
+    {id: 'gvisits', t: 'Nhóm/sự kiện đã ghé', rows: IN.group_visits, sort: 'count', cols: [{t: 'Tên', k: 'name', cls: 'wrap'}, {t: 'Lượt', k: 'count', n: 1}, {t: 'Gần nhất', k: 'last', f: r => dtm(r.last)}]},
+    {id: 'reqin', t: 'Lời mời đã nhận', rows: IN.requests_in, sort: 'date', cols: [{t: 'Tên', k: 'name'}, {t: 'Ngày', k: 'date', f: r => d10(r.date)}]},
+    {id: 'reqout', t: 'Lời mời đã gửi', rows: IN.requests_out, sort: 'date', cols: [{t: 'Tên', k: 'name'}, {t: 'Ngày', k: 'date', f: r => d10(r.date)}]},
+    {id: 'pokes', t: 'Chọc', rows: IN.pokes, sort: 'date', cols: [{t: 'Người chọc', k: 'from'}, {t: 'Người bị chọc', k: 'to'}, {t: 'Ngày', k: 'date', f: r => dtm(r.date)}]},
+    {id: 'advertisers', t: 'Nhà quảng cáo', rows: (IN.advertisers || []).map(n => ({name: n})), sort: 'name', cols: [{t: 'Nhà quảng cáo có danh sách chứa bạn', k: 'name'}]},
+    {id: 'interests', t: 'Sở thích quảng cáo', rows: (IN.interests || []).map(n => ({name: n})), sort: 'name', cols: [{t: 'Chủ đề', k: 'name'}]},
+    {id: 'adsviewed', t: 'Quảng cáo đã xem', rows: IN.ads_viewed, sort: 'date', cols: [{t: 'Thời gian', k: 'date', f: r => dtm(r.date)}, {t: 'Quảng cáo', k: 'title', cls: 'wrap', f: r => r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>` : esc(r.title)}]},
+    {id: 'offmeta', t: 'Hoạt động ngoài Meta', rows: IN.off_meta, sort: 'events', cols: [{t: 'Ứng dụng/website', k: 'name'}, {t: 'Sự kiện', k: 'events', n: 1}, {t: 'Loại', k: 'types', cls: 'wrap'}, {t: 'Đầu tiên', k: 'first', f: r => d10(r.first)}, {t: 'Gần nhất', k: 'last', f: r => d10(r.last)}]},
+    {id: 'apps', t: 'Ứng dụng đã kết nối', rows: IN.apps, sort: 'name', cols: [{t: 'Ứng dụng', k: 'name'}, {t: 'Trạng thái', k: 'status'}, {t: 'Thêm', k: 'added', f: r => d10(r.added)}, {t: 'Gỡ', k: 'removed', f: r => d10(r.removed)}]},
+    {id: 'sessions', t: 'Phiên đăng nhập', rows: IN.sessions, sort: 'updated', cols: [{t: 'Thiết bị', k: 'device'}, {t: 'Ứng dụng', k: 'app'}, {t: 'Vị trí', k: 'location'}, {t: 'IP', k: 'ip'}, {t: 'Tạo lúc', k: 'created', f: r => dtm(r.created)}, {t: 'Hoạt động gần nhất', k: 'updated', f: r => dtm(r.updated)}]},
+    {id: 'links', t: 'Liên kết đã mở', rows: IN.links, sort: 'date', cols: [{t: 'Thời gian', k: 'date', f: r => dtm(r.date)}, {t: 'Tên miền', k: 'domain'}, {t: 'Liên kết', k: 'url', cls: 'wrap', f: r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.url.length > 110 ? r.url.slice(0, 110) + '…' : r.url)}</a>`}]},
+    {id: 'events', t: 'Sự kiện', rows: IN.events, sort: 'start', cols: [{t: 'Sự kiện', k: 'name', cls: 'wrap'}, {t: 'Phản hồi', k: 'status'}, {t: 'Bắt đầu', k: 'start', f: r => dtm(r.start)}, {t: 'Ngày phản hồi', k: 'reply', f: r => d10(r.reply)}]},
+    {id: 'saved', t: 'Mục đã lưu', rows: IN.saved, sort: 'date', cols: [{t: 'Ngày', k: 'date', f: r => d10(r.date)}, {t: 'Mô tả', k: 'title', cls: 'wrap'}, {t: 'Tên', k: 'name', cls: 'wrap', f: r => r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name || r.url)}</a>` : esc(r.name)}]},
+    {id: 'sold', t: 'Marketplace', rows: IN.sold, sort: 'date', cols: [{t: 'Ngày', k: 'date', f: r => d10(r.date)}, {t: 'Món', k: 'title'}, {t: 'Giá', k: 'price'}, {t: 'Danh mục', k: 'category'}, {t: 'Mô tả', k: 'text', cls: 'wrap'}]},
+    ] : []),
+  ].filter(x => x.rows && x.rows.length);
+  const made = {};
+  const open = (id, q, x) => {
+    const T = TABS.find(t => t.id === id) || TABS[0];
+    tabsEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === T.id));
+    body.querySelectorAll(':scope > div').forEach(d => d.hidden = d.dataset.id !== T.id);
+    if (!made[T.id]) { const d = h(`<div data-id="${T.id}"></div>`); body.appendChild(d); made[T.id] = dataTable(d, {cols: T.cols, rows: T.rows, sort: T.sort, extra: T.extra, name: T.id}); }
+    if (q != null || x != null) made[T.id].set(q, x);
+  };
+  TABS.forEach(T => { const b = h(`<button data-id="${T.id}" aria-pressed="false">${esc(T.t)}<span>${fmt(T.rows.length)}</span></button>`); b.onclick = () => { history.replaceState(null, '', LIST(T.id)); open(T.id); }; tabsEl.appendChild(b); });
+  open(TABS[0].id);
+  const fromHash = () => {
+    if (!location.hash.startsWith('#list=')) return;
+    const p = new URLSearchParams(location.hash.slice(1));
+    open(p.get('list'), p.get('q') || '', p.get('x') || '');
+    s.scrollIntoView();
+  };
+  addEventListener('hashchange', fromHash);
+  setTimeout(fromHash, 0);
+}
+
+/* ---------- Ảnh ---------- */
+{
+  const s = h(`<section id="photos"><h2>Ảnh minh hoạ</h2><p class="lead">Ảnh mới nhất từ các bài viết của bạn (nạp trực tiếp từ bản tải xuống).</p></section>`);
+  app.appendChild(s);
+  if (!S.gallery.length) s.appendChild(h('<div class="note">Không tìm thấy ảnh bài viết trong bản tải xuống.</div>'));
+  const gal = h('<div class="gal"></div>');
+  S.gallery.forEach(p => gal.appendChild(h(`<figure><img loading="lazy" src="${p.src}" alt="${esc(p.caption)}" onerror="this.closest('figure').remove()"><figcaption title="${esc(p.caption)}">${d10(p.ts)} · ${esc(p.caption)}</figcaption></figure>`)));
+  s.appendChild(gal);
+}
+
+/* ---------- vẽ & phản hồi ---------- */
+const renderAll = () => renderers.forEach(f => f());
+renderAll();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+document.getElementById('theme').onclick = () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('fbv-theme', root.dataset.theme); } catch (e) {}
+  renderAll();
+};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch sử tin nhắn — Kho sao lưu Facebook</title>
+<script>try{const t=localStorage.getItem('fbv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface-1:#ffffff; --surface-2:#f1f1ef; --border:#e3e3df;
+  --text-primary:#191919; --text-secondary:#666666; --accent:#257de0;
+  --me:#dcebfd; --me-text:#0e2a4d; --hl:#f2a600;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#242424; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --accent:#338ced;
+    --me:#16345c; --me-text:#e6f0ff; --hl:#d28e05;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#242424; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --accent:#338ced;
+  --me:#16345c; --me-text:#e6f0ff; --hl:#d28e05;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:5px 10px}
+button{cursor:pointer}
+button:hover{background:var(--surface-2)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface-1)}
+.top h1{font-size:16px;margin:0;font-weight:650}
+.top .sp{flex:1}
+.wrap{flex:1;display:flex;min-height:0}
+aside{width:340px;flex:none;border-right:1px solid var(--border);display:flex;flex-direction:column;background:var(--surface-1);min-height:0}
+aside .ctl{padding:10px;display:grid;gap:6px;border-bottom:1px solid var(--border)}
+aside .ctl .row{display:flex;gap:6px}
+aside .ctl .row > *{flex:1;min-width:0}
+aside .cnt{font-size:12px;color:var(--text-secondary)}
+#list{overflow:auto;flex:1}
+.ti{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);cursor:pointer;text-decoration:none;color:inherit}
+.ti:hover{background:var(--surface-2)}
+.ti.on{background:var(--me)}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--surface-2);display:grid;place-items:center;font-weight:600;color:var(--text-secondary)}
+.ti .tx{min-width:0;flex:1}
+.ti .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti .m{font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.th{padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface-1);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.th .info{flex:1;min-width:200px}
+.th .info b{font-size:16px}
+.th .info div{font-size:12.5px;color:var(--text-secondary)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 16px;border-bottom:1px solid var(--border);background:var(--surface-1);position:relative}
+.tools .lbl{font-size:12px;color:var(--text-secondary)}
+#msgs{flex:1;overflow:auto;padding:12px 16px 40px}
+.more{display:block;margin:8px auto;color:var(--text-secondary)}
+.day{text-align:center;margin:18px 0 8px;font-size:12px;color:var(--text-secondary)}
+.day span{background:var(--surface-2);padding:3px 10px;border-radius:10px}
+.msg{display:flex;flex-direction:column;align-items:flex-start;margin:3px 0;max-width:100%}
+.msg.me{align-items:flex-end}
+.msg .who{font-size:11.5px;color:var(--text-secondary);margin:6px 10px 1px}
+.bub{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:7px 11px;max-width:min(640px,78%);white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;position:relative}
+.msg.me .bub{background:var(--me);color:var(--me-text);border-color:transparent}
+.bub .tm{font-size:10.5px;color:var(--text-secondary);margin-left:8px;white-space:nowrap;float:right;margin-top:4px}
+.msg.me .bub .tm{color:inherit;opacity:.65}
+.bub img.ph{display:block;max-width:100%;max-height:320px;border-radius:8px;margin-top:4px;cursor:zoom-in}
+.bub img.stk{width:96px;height:96px;object-fit:contain;display:block}
+.bub video{display:block;max-width:100%;max-height:340px;border-radius:8px;margin-top:4px}
+.bub audio{display:block;margin-top:4px;max-width:100%}
+.bub .miss{font-size:12px;color:var(--text-secondary);font-style:italic}
+.bub .sys{font-style:italic;color:var(--text-secondary)}
+.re{display:flex;gap:3px;flex-wrap:wrap;margin:-4px 10px 2px}
+.re span{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:0 6px;font-size:12px;cursor:default}
+.msg.hl .bub{outline:3px solid var(--hl);outline-offset:2px}
+mark{background:var(--hl);color:#000;border-radius:2px}
+#results{position:absolute;top:100%;right:16px;width:min(560px,90vw);max-height:60vh;overflow:auto;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:10}
+#results .r{padding:7px 12px;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px}
+#results .r:hover{background:var(--surface-2)}
+#results .r small{color:var(--text-secondary)}
+#results .hd{padding:7px 12px;font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between}
+.empty{margin:auto;color:var(--text-secondary);text-align:center;padding:40px}
+.seg{margin:26px 0 10px;padding:9px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--accent);font-size:13px}
+.seg.enc{border-left-color:#1a9e5b}
+.seg b{font-size:14px}
+.seg small{display:block;color:var(--text-secondary)}
+.seg a{cursor:pointer;margin-left:8px;font-size:12px}
+.pill{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);margin-left:4px;vertical-align:1px}
+#seg{max-width:260px}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+#lightbox img{max-width:95vw;max-height:95vh}
+@media (max-width:800px){aside{width:100%;display:none}body.pick aside{display:flex}body.pick main{display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" title="Trang chủ">🏠</a>
+  <a href="dashboard.html">← Thống kê</a>
+  <a href="search.html" title="Tìm trong mọi cuộc trò chuyện">🔎 Tìm kiếm</a>
+  <h1>Lịch sử tin nhắn</h1>
+  <div class="sp"></div>
+  <span id="status" class="lbl" style="font-size:12px;color:var(--text-secondary)"></span>
+  <button id="theme" title="Đổi giao diện sáng/tối">◐</button>
+</div>
+<div class="wrap">
+  <aside>
+    <div class="ctl">
+      <input id="q" type="search" placeholder="Tìm cuộc trò chuyện hoặc người (không cần dấu)…">
+      <div class="row">
+        <select id="fk"><option value="">Tất cả</option><option value="g">Nhóm</option><option value="d">Cá nhân</option></select>
+        <select id="sort"><option value="n">Nhiều tin nhất</option><option value="l">Gần đây nhất</option><option value="f">Cũ nhất</option><option value="t">Tên A→Z</option></select>
+      </div>
+      <div class="cnt" id="cnt"></div>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <div class="th" id="th"><div class="empty">Chọn một cuộc trò chuyện ở danh sách bên trái.</div></div>
+    <div class="tools" id="tools" hidden>
+      <button id="first" title="Về tin nhắn đầu tiên">⏮ Đầu tiên</button>
+      <button id="last" title="Tới tin nhắn mới nhất">Mới nhất ⏭</button>
+      <select id="seg" title="Cuộc trò chuyện này gồm 2 phần: tin nhắn thường và tin nhắn mã hoá đầu-cuối" hidden></select>
+      <span class="lbl">Đến ngày</span><input id="date" type="date">
+      <select id="who" title="Chỉ hiện tin của một người"></select>
+      <span class="sp" style="flex:1"></span>
+      <input id="fq" type="search" placeholder="Tìm trong cuộc trò chuyện…" style="width:220px">
+      <div id="results" hidden></div>
+    </div>
+    <div id="msgs"></div>
+  </main>
+</div>
+<div id="lightbox"><img alt=""></div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const nf = new Intl.NumberFormat('vi-VN'); const fmt = n => nf.format(n || 0);
+let TZ = 7, OWNER = '', THREADS = [], CUR = null, cache = new Map(), loadingId = null;
+const W = 300, MAXW = 1500;           // số tin mỗi lần tải / tối đa đang hiển thị
+let view = null, lo = 0, hi = 0, folded = null;
+/* Cuộc trò chuyện có thể gồm 2 PHẦN đọc riêng (không trộn theo giờ): tin nhắn thường và tin nhắn
+   mã hoá đầu-cuối; phần có tin đầu tiên sớm hơn đứng trước. SEG = [{o, s, n, f, l, j}] hoặc null. */
+let SEG = null, segSel = '';
+const SEGNAME = {export: 'Tin nhắn thường', e2ee_storage: 'Tin nhắn mã hoá đầu-cuối'};
+const SEGSRC = {export: 'bản tải "Thông tin của bạn"', e2ee_storage: 'bản lưu trữ an toàn của Messenger'};
+const segOf = i => SEG ? SEG.find(s => i >= s.s && i < s.s + s.n) || null : null;
+
+const pad = n => String(n).padStart(2, '0');
+const loc = ts => new Date(ts + TZ * 3600e3);
+const dayKey = ts => { const d = loc(ts); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; };
+const hm = ts => { const d = loc(ts); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
+const WD = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const dayLabel = ts => { const d = loc(ts); return `${WD[d.getUTCDay()]}, ${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`; };
+const dmy = iso => iso ? iso.slice(0, 10).split('-').reverse().join('/') : '—';
+const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+const avatar = (img, title) => img ? `<img class="av" loading="lazy" src="${img}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'${esc((title || '?').trim().charAt(0).toUpperCase())}'}))">` : `<span class="av">${esc((title || '?').trim().charAt(0).toUpperCase())}</span>`;
+const setStatus = t => { $('#status').textContent = t || ''; };
+
+/* ---------------- hash: #t=<id>&d=<YYYY-MM[-DD]>&i=<index> ---------------- */
+function parseHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  return {t: p.get('t'), d: p.get('d'), i: p.get('i'), q: p.get('q'), p: p.get('p')};
+}
+function setHash(o, replace) {
+  const p = new URLSearchParams();
+  for (const k in o) if (o[k] != null && o[k] !== '') p.set(k, o[k]);
+  const h = '#' + p.toString();
+  if (replace) history.replaceState(null, '', h); else if (location.hash !== h) location.hash = h;
+}
+
+/* ---------------- danh sách cuộc trò chuyện ---------------- */
+window.__THREADS__ = data => {
+  TZ = data.tz; OWNER = data.owner;
+  THREADS = data.threads.map(t => ({...t, _f: fold(t.title + ' ' + t.p)}));
+  renderList();
+  route();
+};
+function renderList() {
+  const q = fold($('#q').value.trim()), fk = $('#fk').value, so = $('#sort').value;
+  let rows = THREADS.filter(t => (!q || t._f.includes(q)) && (!fk || (fk === 'g') === t.g));
+  const cmp = {n: (a, b) => b.n - a.n, l: (a, b) => (b.l || '').localeCompare(a.l || ''), f: (a, b) => (a.f || '').localeCompare(b.f || ''), t: (a, b) => a.title.localeCompare(b.title, 'vi')}[so];
+  rows.sort(cmp);
+  $('#cnt').textContent = `${fmt(rows.length)} / ${fmt(THREADS.length)} cuộc trò chuyện`;
+  $('#list').innerHTML = rows.map(t => `<a class="ti ${CUR && CUR.id === t.id ? 'on' : ''}" href="#t=${encodeURIComponent(t.id)}" data-id="${esc(t.id)}">${avatar(t.img, t.title)}<div class="tx"><div class="t">${esc(t.title)}</div><div class="m">${t.np > 1 ? '<span title="2 phần: tin thường + tin mã hoá đầu-cuối">🔒²</span> ' : t.e ? '<span title="Chỉ có tin nhắn mã hoá đầu-cuối">🔒</span> ' : ''}${fmt(t.n)} tin · ${t.g ? 'Nhóm' : 'Cá nhân'} · ${dmy(t.f)} → ${dmy(t.l)}</div></div></a>`).join('');
+}
+['input', 'change'].forEach(ev => { $('#q').addEventListener(ev, renderList); $('#fk').addEventListener(ev, renderList); $('#sort').addEventListener(ev, renderList); });
+
+/* ---------------- nạp 1 cuộc trò chuyện ---------------- */
+function loadThread(id) {
+  return new Promise((resolve, reject) => {
+    if (cache.has(id)) return resolve(cache.get(id));
+    loadingId = id;
+    setStatus('Đang tải cuộc trò chuyện…');
+    window.__THREAD__ = data => {
+      cache.set(data.id, data);
+      if (cache.size > 4) cache.delete(cache.keys().next().value);
+      if (data.id === loadingId) resolve(data);
+    };
+    const s = document.createElement('script');
+    s.src = 'viewer/t/' + id.split('/').map(encodeURIComponent).join('/') + '.js';
+    s.charset = 'utf-8';
+    s.onerror = () => reject(new Error('Không tìm thấy dữ liệu: ' + s.src));
+    s.onload = () => s.remove();
+    document.head.appendChild(s);
+  });
+}
+
+async function route() {
+  const h = parseHash();
+  if (!h.t) { if (!CUR && THREADS.length) document.body.classList.add('pick'); return; }
+  document.body.classList.remove('pick');
+  let T;
+  try { T = await loadThread(h.t); } catch (e) { $('#msgs').innerHTML = `<div class="empty">${esc(e.message)}</div>`; setStatus(''); return; }
+  if (!CUR || CUR.id !== T.id) openThread(T);
+  setStatus('');
+  if (h.p != null && SEG && SEG[+h.p - 1] && segSel !== String(+h.p - 1)) { segSel = String(+h.p - 1); $('#seg').value = segSel; applyView(); if (h.i == null && !h.d && !h.q) showWindow(0, 0); }
+  if (h.i != null) jumpTo(+h.i, true);
+  else if (h.d) jumpToDate(h.d);
+  else if (h.q) { $('#fq').value = h.q; runSearch(); }
+}
+addEventListener('hashchange', route);
+
+function openThread(T) {
+  CUR = T; view = null; folded = null; segSel = '';
+  SEG = T.seg && T.seg.length > 1 ? T.seg.map(([o, s, n, f, l], j) => ({o, s, n, f, l, j})) : null;
+  document.querySelectorAll('.ti').forEach(a => a.classList.toggle('on', a.dataset.id === T.id));
+  const kinds = {inbox: 'Hộp thư', archived_threads: 'Đã lưu trữ', e2ee_cutover: 'Mã hoá đầu-cuối', e2ee_cutover_archived: 'E2EE · lưu trữ', e2ee_cutover_filtered: 'E2EE · đã lọc', e2ee_storage: 'Lưu trữ mã hoá', filtered_threads: 'Đã lọc', message_requests: 'Tin nhắn chờ'};
+  const mine = T.m.filter(r => r[1] === T.me).length;
+  $('#th').innerHTML = `${avatar(T.img, T.title)}<div class="info"><b>${esc(T.title)}</b><div>${T.is_group ? 'Nhóm · ' + fmt(T.participants.length) + ' thành viên' : 'Cá nhân'} · ${kinds[T.kind] || T.kind} · <b>${fmt(T.m.length)}</b> tin nhắn (bạn gửi ${fmt(mine)}) · ${dmy(T.first)} → ${dmy(T.last)}</div>${SEG ? `<div>Gồm ${SEG.length} phần đọc riêng: ${SEG.map(s => `<b>${s.j + 1}.</b> ${s.o === 'e2ee_storage' ? '🔒 ' : ''}${SEGNAME[s.o] || s.o} (${fmt(s.n)} tin, ${dmy(s.f)} → ${dmy(s.l)})`).join(' · ')}</div>` : (T.seg && T.seg[0][0] === 'e2ee_storage' ? '<div>🔒 Chỉ có tin nhắn mã hoá đầu-cuối (bản lưu trữ an toàn)</div>' : '')}<div title="${esc(T.participants.join(', '))}">${esc(T.participants.slice(0, 12).join(', '))}${T.participants.length > 12 ? '…' : ''}</div></div>`;
+  $('#tools').hidden = false;
+  const counts = new Map(); T.m.forEach(r => counts.set(r[1], (counts.get(r[1]) || 0) + 1));
+  $('#who').innerHTML = '<option value="">Mọi người gửi</option>' + [...counts].sort((a, b) => b[1] - a[1]).map(([i, n]) => `<option value="${i}">${esc(T.people[i] || '(không rõ)')} (${fmt(n)})</option>`).join('');
+  $('#seg').hidden = !SEG;
+  $('#seg').innerHTML = SEG ? `<option value="">Cả ${SEG.length} phần (${fmt(T.m.length)} tin)</option>` + SEG.map(s => `<option value="${s.j}">Phần ${s.j + 1}: ${s.o === 'e2ee_storage' ? '🔒 ' : ''}${SEGNAME[s.o] || s.o} (${fmt(s.n)})</option>`).join('') : '';
+  $('#fq').value = ''; $('#results').hidden = true;
+  if (T.first) { $('#date').min = T.first.slice(0, 10); $('#date').max = T.last.slice(0, 10); }
+  document.title = T.title + ' — Lịch sử tin nhắn';
+  showWindow(0, 0);
+}
+
+/* ---------------- cửa sổ hiển thị ---------------- */
+const N = () => view ? view.length : CUR.m.length;
+const at = k => view ? view[k] : k;
+
+function showWindow(start, focusK, highlight) {
+  lo = Math.max(0, Math.min(start, Math.max(0, N() - W)));
+  hi = Math.min(N(), lo + W);
+  render();
+  if (focusK != null) {
+    const el = document.querySelector(`[data-k="${focusK}"]`);
+    if (el) {
+      el.scrollIntoView({block: 'center'});
+      if (highlight) { el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 2500); }
+    } else $('#msgs').scrollTop = 0;
+  }
+}
+function render() {
+  const T = CUR, box = $('#msgs');
+  if (!N()) { box.innerHTML = '<div class="empty">Không có tin nhắn.</div>'; return; }
+  let html = lo > 0 ? `<button class="more" id="older">↑ Tải ${fmt(Math.min(W, lo))} tin cũ hơn (còn ${fmt(lo)})</button>` : '<div class="day"><span>Bắt đầu cuộc trò chuyện</span></div>';
+  let prevDay = null, prevSender = null, prevSeg = null;
+  for (let k = lo; k < hi; k++) {
+    const i = at(k), r = T.m[i], dk = dayKey(r[0]);
+    const sg = segOf(i);
+    if (sg && sg !== prevSeg) { html += segBar(sg); prevSeg = sg; prevDay = null; }
+    if (dk !== prevDay) { html += `<div class="day"><span>${dayLabel(r[0])}</span></div>`; prevDay = dk; prevSender = null; }
+    html += bubble(r, k, prevSender !== r[1]);
+    prevSender = r[1];
+  }
+  html += hi < N() ? `<button class="more" id="newer">↓ Tải ${fmt(Math.min(W, N() - hi))} tin mới hơn (còn ${fmt(N() - hi)})</button>` : '<div class="day"><span>Hết — tin nhắn mới nhất</span></div>';
+  box.innerHTML = html;
+  const o = $('#older'), n = $('#newer');
+  if (o) o.onclick = loadOlder;
+  if (n) n.onclick = loadNewer;
+  box.querySelectorAll('.seg a[data-go]').forEach(a => a.onclick = () => goSeg(a.dataset.go, a.dataset.only === '1'));
+  setStatus(`Đang xem tin ${fmt(lo + 1)}–${fmt(hi)} / ${fmt(N())}`);
+}
+// giữ nguyên tin nhắn đang ở đầu khung nhìn khi thêm/bớt tin ở hai đầu
+function keepAnchor(fn) {
+  const box = $('#msgs'), top = box.getBoundingClientRect().top;
+  const a = [...box.querySelectorAll('.msg')].find(e => e.getBoundingClientRect().bottom > top);
+  const k = a && a.dataset.k, off = a ? a.getBoundingClientRect().top - top : 0;
+  fn();
+  const n = k != null && box.querySelector(`[data-k="${k}"]`);
+  if (n) box.scrollTop += n.getBoundingClientRect().top - top - off;
+}
+function loadOlder() {
+  keepAnchor(() => { lo = Math.max(0, lo - W); if (hi - lo > MAXW) hi = lo + MAXW; render(); });
+}
+function loadNewer() {
+  keepAnchor(() => { hi = Math.min(N(), hi + W); if (hi - lo > MAXW) lo = hi - MAXW; render(); });
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.target.id === 'newer') loadNewer(); }), {root: $('#msgs'), rootMargin: '400px'});
+new MutationObserver(() => { const n = $('#newer'); if (n) io.observe(n); }).observe($('#msgs'), {childList: true});
+
+function bubble(r, k, showWho) {
+  const T = CUR, [ts, si, text, type, ex = {}] = r, me = si === T.me;
+  let body = '';
+  if (type === 'unsent') body += '<span class="sys">Tin nhắn đã bị thu hồi</span>';
+  else if (type === 'call') { const c = ex.c || 0; body += `<span class="sys">📞 ${c ? `Cuộc gọi · ${Math.floor(c / 60)} phút ${c % 60} giây` : 'Cuộc gọi nhỡ / không trả lời'}</span>`; }
+  if (text && type !== 'call') body += hiText(text);
+  else if (text && type === 'call') body += '<br>' + hiText(text);
+  (ex.m || []).forEach(([kind, url, name]) => {
+    if (!url) { body += `<div class="miss">[${({photo: 'Ảnh', video: 'Video', audio: 'Ghi âm', gif: 'GIF', file: 'Tệp'})[kind] || kind} không còn trong bản tải xuống]</div>`; return; }
+    if (kind === 'photo' || kind === 'gif') body += `<img class="ph" loading="lazy" src="${url}" alt="">`;
+    else if (kind === 'video') body += `<video controls preload="none" src="${url}"></video>`;
+    else if (kind === 'audio') body += `<audio controls preload="none" src="${url}"></audio>`;
+    else body += `<div><a href="${url}" target="_blank">📎 ${esc(name)}</a></div>`;
+  });
+  if (ex.s) body += `<img class="stk" loading="lazy" src="${ex.s}" alt="nhãn dán">`;
+  if (ex.l) body += `<div>🔗 ${linkify(ex.l)}</div>`;
+  if (!body) body = '<span class="sys">(không có nội dung)</span>';
+  const re = ex.r ? `<div class="re">${ex.r.map(([e, a]) => `<span title="${esc(a)}">${esc(e)}</span>`).join('')}</div>` : '';
+  const who = showWho && T.is_group && !me ? `<div class="who">${esc(T.people[si] || '(không rõ)')}</div>` : (showWho && !T.is_group && !me && k === lo ? `<div class="who">${esc(T.people[si] || '')}</div>` : '');
+  return `<div class="msg ${me ? 'me' : ''}" data-k="${k}">${who}<div class="bub" title="${dayLabel(ts)} ${hm(ts)}">${body}<span class="tm">${hm(ts)}</span></div>${re}</div>`;
+}
+let HIQ = '';
+function hiText(t) {
+  const s = linkify(t);
+  if (!HIQ) return s;
+  // tô sáng không dấu: so khớp trên bản đã bỏ dấu, chỉ khi độ dài khớp từng ký tự
+  const f = fold(t);
+  if (f.length !== t.length) return s;
+  let out = '', i = 0, j;
+  while ((j = f.indexOf(HIQ, i)) >= 0) { out += esc(t.slice(i, j)) + '<mark>' + esc(t.slice(j, j + HIQ.length)) + '</mark>'; i = j + HIQ.length; }
+  return i ? out + esc(t.slice(i)) : s;
+}
+
+function segBar(sg) {
+  const enc = sg.o === 'e2ee_storage', other = SEG.filter(s => s !== sg);
+  const links = (segSel === '' ? `<a data-go="${sg.j}" data-only="1">Chỉ đọc phần này</a>` : `<a data-go="" data-only="1">Xem cả ${SEG.length} phần</a>`) +
+    other.map(s => `<a data-go="${s.j}">→ Tới phần ${s.j + 1}</a>`).join('');
+  return `<div class="seg ${enc ? 'enc' : ''}"><b>${enc ? '🔒 ' : ''}Phần ${sg.j + 1}/${SEG.length} · ${SEGNAME[sg.o] || sg.o}</b><span class="pill">${fmt(sg.n)} tin</span>${links}<small>Nguồn: ${SEGSRC[sg.o] || sg.o} · ${dmy(sg.f)} → ${dmy(sg.l)}${sg.j + 1 < SEG.length ? ' · phần sau bắt đầu ' + dmy(SEG[sg.j + 1].f) : ''}</small></div>`;
+}
+// chọn phần để đọc ('' = cả hai) và/hoặc nhảy tới đầu một phần
+function goSeg(j, only) {
+  if (only) { segSel = j; $('#seg').value = j; applyView(); }
+  if (j === '') { showWindow(0, 0); return; }
+  if (only) { showWindow(0, 0); return; }
+  if (segSel !== '' && segSel !== j) { segSel = ''; $('#seg').value = ''; applyView(); }
+  jumpTo(SEG[+j].s, false);
+}
+// danh sách vị trí đang xem = lọc theo phần đã chọn + người gửi (null = toàn bộ)
+function applyView() {
+  const v = $('#who').value, sp = segSel === '' || !SEG ? null : SEG[+segSel];
+  if (v === '' && !sp) { view = null; return; }
+  const a = sp ? sp.s : 0, b = sp ? sp.s + sp.n : CUR.m.length;
+  view = [];
+  for (let i = a; i < b; i++) if (v === '' || CUR.m[i][1] === +v) view.push(i);
+}
+
+/* ---------------- điều hướng ---------------- */
+function jumpTo(msgIndex, highlight) {
+  if (SEG && segSel !== '') { const sp = SEG[+segSel]; if (msgIndex < sp.s || msgIndex >= sp.s + sp.n) { segSel = ''; $('#seg').value = ''; applyView(); } }
+  let k = msgIndex;
+  if (view) { k = view.findIndex(x => x >= msgIndex); if (k < 0) k = view.length - 1; }
+  showWindow(k - 100, k, highlight);
+}
+function jumpToDate(d) {
+  const [y, m, dd] = d.split('-').map(Number);
+  const target = Date.UTC(y, (m || 1) - 1, dd || 1) - TZ * 3600e3;
+  // mỗi phần tăng dần riêng -> tìm nhị phân trong từng phần (phần đang chọn, hoặc lần lượt
+  // theo thứ tự đọc); lấy phần đầu tiên có tin từ ngày đó trở đi
+  const M = CUR.m;
+  if (SEG && segSel !== '') {  // ngày nằm ngoài phần đang chọn -> chuyển về xem cả hai phần
+    const sp = SEG[+segSel], end = target + 864e5;
+    if (end <= M[sp.s][0] || target > M[sp.s + sp.n - 1][0]) { segSel = ''; $('#seg').value = ''; applyView(); }
+  }
+  const ranges = SEG ? (segSel === '' ? SEG : [SEG[+segSel]]).map(s => [s.s, s.s + s.n]) : [[0, M.length]];
+  let idx = -1;
+  for (const [a0, b0] of ranges) {
+    let a = a0, b = b0;
+    while (a < b) { const c = (a + b) >> 1; if (M[c][0] < target) a = c + 1; else b = c; }
+    if (a < b0) { idx = a; break; }
+  }
+  if (idx < 0) idx = ranges[ranges.length - 1][1] - 1;
+  $('#date').value = `${y}-${pad(m || 1)}-${pad(dd || 1)}`;
+  jumpTo(Math.max(0, idx), true);
+}
+$('#first').onclick = () => showWindow(0, 0);
+$('#last').onclick = () => showWindow(N() - W, N() - 1);
+$('#date').onchange = e => { if (e.target.value) setHash({t: CUR.id, d: e.target.value}); };
+$('#who').onchange = () => { applyView(); showWindow(0, 0); };
+$('#seg').onchange = e => goSeg(e.target.value, true);
+
+/* ---------------- tìm trong cuộc trò chuyện ---------------- */
+function runSearch() {
+  const q = fold($('#fq').value.trim()), box = $('#results');
+  HIQ = q.length >= 2 ? q : '';
+  if (q.length < 2) { box.hidden = true; render(); return; }
+  if (!folded) folded = CUR.m.map(r => fold(r[2]));
+  const hits = [];
+  for (let i = 0; i < folded.length; i++) if (folded[i].includes(q)) hits.push(i);
+  const show = hits.slice(0, 500);
+  box.innerHTML = `<div class="hd"><span>${fmt(hits.length)} kết quả${hits.length > 500 ? ' (hiện 500 đầu tiên, theo thứ tự đọc)' : ' · theo thứ tự đọc'}</span><a href="#" id="closeR">Đóng</a></div>` +
+    show.map(i => { const r = CUR.m[i], t = r[2], p = folded[i].indexOf(q), a = Math.max(0, p - 40); const sg = segOf(i); return `<div class="r" data-i="${i}"><small>${sg ? `${sg.o === 'e2ee_storage' ? '🔒 ' : ''}Phần ${sg.j + 1} · ` : ''}${dmy(dayKey(r[0]))} ${hm(r[0])} · ${esc(CUR.people[r[1]] || '')}</small><br>${(a ? '…' : '') + esc(t.slice(a, p))}<mark>${esc(t.slice(p, p + q.length))}</mark>${esc(t.slice(p + q.length, p + q.length + 80))}</div>`; }).join('');
+  box.hidden = false;
+  box.querySelectorAll('.r').forEach(el => el.onclick = () => { box.hidden = true; setHash({t: CUR.id, i: el.dataset.i}); });
+  $('#closeR').onclick = e => { e.preventDefault(); box.hidden = true; };
+  render();
+}
+let st; $('#fq').addEventListener('input', () => { clearTimeout(st); st = setTimeout(runSearch, 250); });
+$('#fq').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(); if (e.key === 'Escape') $('#results').hidden = true; });
+
+/* ---------------- xem ảnh lớn, giao diện ---------------- */
+$('#msgs').addEventListener('click', e => { if (e.target.matches('img.ph')) { $('#lightbox img').src = e.target.src; $('#lightbox').style.display = 'flex'; } });
+$('#lightbox').onclick = () => { $('#lightbox').style.display = 'none'; };
+$('#theme').onclick = () => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('fbv-theme', r.dataset.theme); } catch (e) {} };
+
+const s = document.createElement('script');
+s.src = 'viewer/threads.js'; s.charset = 'utf-8';
+s.onerror = () => { $('#list').innerHTML = '<div class="empty">Chưa có dữ liệu. Chạy <code>fbvault.py build</code> trước.</div>'; };
+document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

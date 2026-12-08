@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khám phá dữ liệu — Kho sao lưu Facebook</title>
+<script>try{const t=localStorage.getItem('fbv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface-1:#ffffff; --surface-2:#f1f1ef; --border:#e3e3df;
+  --text-primary:#191919; --text-secondary:#666666; --s1:#257de0; --s2:#f47230;
+  --k:#7a3e9d; --str:#0a7a43; --num:#b25e00;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --s1:#338ced; --s2:#e76624;
+    --k:#c792ea; --str:#7fd29c; --num:#f2a600;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --s1:#338ced; --s2:#e76624;
+  --k:#c792ea; --str:#7fd29c; --num:#f2a600;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column}
+a{color:var(--s1)}
+button,input,select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:5px 10px}
+button{cursor:pointer}
+button:hover{background:var(--surface-2)}
+button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.topnav{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--border);flex:none}
+.topnav div{padding:8px 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.topnav a{color:var(--text-secondary);text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:var(--surface-2);color:var(--text-primary)}
+.topnav a.on{background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border)}
+.topnav .brand{font-weight:650;color:var(--text-primary);margin-right:8px}
+.topnav .sp{flex:1}
+.wrap{flex:1;display:flex;min-height:0}
+aside{width:340px;flex:none;border-right:1px solid var(--border);display:flex;flex-direction:column;background:var(--surface-1)}
+aside .top{padding:10px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
+aside .top input[type=search]{width:100%}
+aside .top .c{font-size:12px;color:var(--text-secondary)}
+#tree{overflow:auto;flex:1;padding:4px 0 20px}
+.cat{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary);font-weight:650;padding:10px 12px 3px;position:sticky;top:0;background:var(--surface-1)}
+.ds{display:flex;gap:8px;padding:4px 12px 4px 18px;text-decoration:none;color:var(--text-primary);font-size:13px}
+.ds:hover{background:var(--surface-2)}
+.ds.on{background:color-mix(in srgb,var(--s1) 14%,var(--surface-1));color:var(--s1)}
+.ds span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds b{font-weight:500;color:var(--text-secondary);font-size:12px;font-variant-numeric:tabular-nums}
+.ds.zero{opacity:.55}
+main{flex:1;min-width:0;overflow:auto;padding:18px 24px 40px}
+main h1{font-size:20px;margin:0}
+main .path{color:var(--text-secondary);font-family:Consolas,monospace;font-size:12px;margin:2px 0 10px;word-break:break-all}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.meta div{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+.meta b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.meta span{font-size:12px;color:var(--text-secondary)}
+.yb{display:flex;gap:3px;align-items:flex-end;height:46px}
+.yb i{flex:1;background:var(--s1);border-radius:2px 2px 0 0;min-height:1px;min-width:6px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.bar input{flex:1;max-width:420px}
+.bar .cnt{font-size:12.5px;color:var(--text-secondary);flex:1}
+.tw{overflow:auto;border:1px solid var(--border);border-radius:8px;max-height:calc(100vh - 290px);background:var(--surface-1)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{position:sticky;top:0;background:var(--surface-1);cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{color:var(--s1)}
+td{max-width:460px;word-break:break-word}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.t{white-space:nowrap;color:var(--text-secondary)}
+pre{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font:12px/1.5 Consolas,monospace;max-height:calc(100vh - 260px);margin:0}
+.jk{color:var(--k)}.js{color:var(--str)}.jn{color:var(--num)}
+.pg{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px;font-size:12.5px;color:var(--text-secondary)}
+.welcome{max-width:760px;color:var(--text-secondary)}
+.welcome h1{color:var(--text-primary)}
+.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.big a{display:block;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--text-primary)}
+.big a:hover{border-color:var(--s1)}
+.big a small{display:block;color:var(--text-secondary)}
+@media (max-width:800px){aside{display:none}}
+</style>
+</head>
+<body>
+<nav class="topnav"><div>
+  <span class="brand">📦 Kho Facebook</span>
+  <a href="index.html">Trang chủ</a><a href="dashboard.html">Thống kê</a><a href="viewer.html">Tin nhắn</a><a href="search.html">Tìm kiếm</a><a href="memories.html">Ngày này năm xưa</a><a href="recap.html">Năm của bạn</a><a class="on" href="explorer.html">Khám phá dữ liệu</a>
+  <span class="sp"></span><button id="theme" title="Đổi giao diện sáng/tối">◐</button>
+</div></nav>
+<div class="wrap">
+  <aside>
+    <div class="top"><input type="search" id="q" placeholder="Lọc bộ dữ liệu (không dấu)…"><label class="c"><input type="checkbox" id="hz"> Ẩn bộ dữ liệu trống</label><div class="c" id="cnt"></div></div>
+    <div id="tree"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const nf = new Intl.NumberFormat('vi-VN');
+const fmt = n => nf.format(n || 0);
+const fmtB = b => b >= 1e6 ? (b / 1e6).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const d10 = s => s ? s.slice(0, 10).split('-').reverse().join('/') : '—';
+$('#theme').onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('fbv-theme', r.dataset.theme); } catch (e) {}
+};
+const CATN = {
+  ads_information: 'Quảng cáo', apps_and_websites_off_of_facebook: 'Ứng dụng & web ngoài Facebook', connections: 'Kết nối (bạn bè, theo dõi)',
+  logged_information: 'Thông tin được ghi lại', personal_information: 'Thông tin cá nhân', preferences: 'Tuỳ chọn', security_and_login_information: 'Bảo mật & đăng nhập',
+};
+const catName = c => c.startsWith('your_facebook_activity/') ? 'Hoạt động · ' + c.slice(23).replace(/_/g, ' ') : (CATN[c] || c.replace(/_/g, ' '));
+const nice = n => n.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+
+let CAT = [], CUR = null;
+const cache = new Map();
+window.__CAT__ = rows => { CAT = rows.map(r => ({...r, _f: fold(r.path + ' ' + catName(r.category) + ' ' + nice(r.name))})); tree(); route(); };
+window.__DS__ = (i, data) => { cache.set(i, data); if (CUR === i) show(i); };
+const load = src => { const s = document.createElement('script'); s.src = src; s.charset = 'utf-8'; s.onload = () => s.remove(); s.onerror = () => { s.remove(); $('#main').innerHTML = `<p>Không tải được ${esc(src)}.</p>`; }; document.head.appendChild(s); };
+load('explorer/catalog.js');
+
+function tree() {
+  const q = fold($('#q').value.trim()), hz = $('#hz').checked;
+  const rows = CAT.filter(r => (!q || r._f.includes(q)) && (!hz || r.records > 0));
+  $('#cnt').textContent = `${fmt(rows.length)} / ${fmt(CAT.length)} bộ dữ liệu`;
+  let html = '', last = null;
+  rows.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name)).forEach(r => {
+    if (r.category !== last) { html += `<div class="cat">${esc(catName(r.category))}</div>`; last = r.category; }
+    html += `<a class="ds ${r.records ? '' : 'zero'} ${CUR === r.i ? 'on' : ''}" href="#i=${r.i}" title="${esc(r.path)}"><span>${esc(nice(r.name))}</span><b>${fmt(r.records)}</b></a>`;
+  });
+  $('#tree').innerHTML = html;
+}
+$('#q').oninput = tree; $('#hz').onchange = tree;
+
+/* ---------- làm phẳng bản ghi Facebook thành hàng của bảng ---------- */
+const isTs = (k, v) => typeof v === 'number' && v > 9e8 && v < 4e9 && /time|date|ts|timestamp|ngày|thời gian/i.test(k);
+const tsStr = v => { const d = new Date(v * 1000); return `${d10(d.toISOString())} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+function flatten(rec) {
+  const out = {};
+  const put = (k, v) => { k = k || 'giá trị'; while (k in out) k += '′'; out[k] = v; };
+  const lv = (arr, pre) => arr.forEach(e => {
+    if (!e || typeof e !== 'object') return;
+    const lab = (pre ? pre + ' › ' : '') + (e.label || e.title || '');
+    if ('timestamp_value' in e) put(lab, {ts: e.timestamp_value});
+    else if ('value' in e) put(lab, e.href && e.href !== e.value ? {v: e.value, href: e.href} : e.value);
+    else if (Array.isArray(e.vec)) put(lab, e.vec.map(x => x.value ?? (x.dict ? x.dict.map(y => y.value ?? (y.timestamp_value ? tsStr(y.timestamp_value) : '')).filter(Boolean).join(' · ') : JSON.stringify(x))).join(' | '));
+    else if (Array.isArray(e.dict)) lv(e.dict, lab);
+  });
+  const walk = (o, pre, depth) => {
+    for (const [k, v] of Object.entries(o)) {
+      const key = pre ? pre + '.' + k : k;
+      if (k === 'label_values' && Array.isArray(v)) { lv(v, pre); continue; }
+      if (k === 'media' && Array.isArray(v) && !v.length) continue;
+      if (v && typeof v === 'object' && !Array.isArray(v) && depth < 2) walk(v, key, depth + 1);
+      else if (Array.isArray(v)) {
+        if (v.every(x => typeof x !== 'object')) put(key, v.join(', '));
+        else if (v.length === 1 && depth < 2 && v[0] && typeof v[0] === 'object') walk(v[0], key, depth + 1);
+        else put(key, {arr: v});
+      } else put(key, isTs(k, v) ? {ts: v} : v);
+    }
+  };
+  if (rec && typeof rec === 'object' && !Array.isArray(rec)) walk(rec, '', 0); else put('giá trị', rec);
+  return out;
+}
+function records(d) {
+  if (Array.isArray(d)) return d;
+  if (d && typeof d === 'object') {
+    const lists = Object.entries(d).filter(([, v]) => Array.isArray(v));
+    if (lists.length === 1 && Object.keys(d).length === 1) return lists[0][1];
+    if (lists.length === 1 && lists[0][1].length && typeof lists[0][1][0] === 'object' && !('label' in lists[0][1][0])) return lists[0][1];
+    const nested = Object.entries(d).filter(([, v]) => v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).some(Array.isArray));
+    if (!lists.length && nested.length === 1) {   // { x_v2: { a: [...], b: [...] } }
+      const inner = nested[0][1];
+      return Object.entries(inner).flatMap(([k, v]) => Array.isArray(v) ? v.map(r => (r && typeof r === 'object' ? {'nhóm': k, ...r} : {'nhóm': k, 'giá trị': r})) : []);
+    }
+    return [d];
+  }
+  return [d];
+}
+const cell = v => {
+  if (v == null) return '';
+  if (typeof v === 'object') {
+    if ('ts' in v) return v.ts ? tsStr(v.ts) : '—';
+    if ('href' in v) return `<a href="${esc(v.href)}" target="_blank" rel="noopener noreferrer">${esc(v.v || v.href)}</a>`;
+    if ('arr' in v) return `<span title="${esc(JSON.stringify(v.arr).slice(0, 2000))}">[${v.arr.length} mục]</span>`;
+  }
+  const s = String(v);
+  if (/^https?:\/\//.test(s)) return `<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(s.length > 80 ? s.slice(0, 80) + '…' : s)}</a>`;
+  return esc(s.length > 600 ? s.slice(0, 600) + '…' : s);
+};
+const plain = v => v == null ? '' : typeof v === 'object' ? ('ts' in v ? (v.ts ? tsStr(v.ts) : '') : 'href' in v ? v.v || v.href : 'arr' in v ? JSON.stringify(v.arr) : '') : String(v);
+
+function jsonHtml(d) {
+  const s = JSON.stringify(d, null, 2);
+  const cut = s.length > 400000 ? s.slice(0, 400000) + '\n… (đã cắt — xem file đầy đủ trong vault/data)' : s;
+  return esc(cut).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|(-?\d+(?:\.\d+)?)/g, (m, str, colon, num) => str ? (colon ? `<span class="jk">${str}</span>${colon}` : `<span class="js">${str}</span>`) : `<span class="jn">${num}</span>`);
+}
+
+function show(i) {
+  const r = CAT.find(x => x.i === i);
+  if (!r) return;
+  CUR = i; tree();
+  document.querySelector('.ds.on')?.scrollIntoView({block: 'nearest'});
+  const d = cache.get(i);
+  const years = Object.entries(r.by_year || {});
+  const ymax = Math.max(1, ...years.map(([, v]) => v));
+  $('#main').innerHTML = `<h1>${esc(nice(r.name))}</h1><div class="path">${esc(catName(r.category))} · vault/data/${esc(r.path)}</div>
+    <div class="meta"><div><b>${fmt(r.records)}</b><span>bản ghi</span></div><div><b>${fmtB(r.bytes)}</b><span>dung lượng gốc</span></div>
+    ${r.first ? `<div><b>${d10(r.first)}</b><span>sớm nhất</span></div><div><b>${d10(r.last)}</b><span>gần nhất</span></div>` : ''}
+    ${years.length > 1 ? `<div style="min-width:220px"><div class="yb">${years.map(([y, v]) => `<i title="${y}: ${fmt(v)}" style="height:${(v / ymax * 100).toFixed(0)}%"></i>`).join('')}</div><span>theo năm ${years[0][0]}–${years[years.length - 1][0]}</span></div>` : ''}</div>
+    <div id="body">${d ? '' : 'Đang tải…'}</div>`;
+  if (!d) { load(`explorer/d/${i}.js`); return; }
+  render(d, r);
+}
+function render(d, r) {
+  const recs = records(d).map(flatten);
+  const freq = new Map();
+  recs.slice(0, 2000).forEach(o => Object.keys(o).forEach(k => freq.set(k, (freq.get(k) || 0) + 1)));
+  const cols = [...freq.keys()].slice(0, 40);
+  const st = {q: '', sort: null, dir: 1, p: 0, size: 100, mode: recs.length && cols.length ? 'table' : 'json'};
+  const body = $('#body');
+  body.innerHTML = `<div class="bar"><button data-m="table">Bảng</button><button data-m="json">JSON gốc</button><input type="search" placeholder="Lọc trong bảng (không dấu)…"><span class="cnt"></span><button class="csv">⬇ CSV</button></div><div class="out"></div>`;
+  const folded = recs.map(o => fold(cols.map(c => plain(o[c])).join(' ')));
+  const out = body.querySelector('.out'), inp = body.querySelector('input');
+  let idx = [];
+  const compute = () => {
+    const q = fold(st.q.trim());
+    idx = recs.map((_, k) => k).filter(k => !q || folded[k].includes(q));
+    if (st.sort != null) idx.sort((a, b) => {
+      const A = recs[a][st.sort], B = recs[b][st.sort];
+      const va = A && typeof A === 'object' && 'ts' in A ? A.ts : typeof A === 'number' ? A : plain(A);
+      const vb = B && typeof B === 'object' && 'ts' in B ? B.ts : typeof B === 'number' ? B : plain(B);
+      if (va === '' || va == null) return 1; if (vb === '' || vb == null) return -1;
+      return (typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb), 'vi')) * st.dir;
+    });
+  };
+  const paint = () => {
+    body.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === st.mode));
+    inp.hidden = body.querySelector('.csv').hidden = st.mode !== 'table';
+    if (st.mode === 'json') { out.innerHTML = `<pre>${jsonHtml(d)}</pre>`; body.querySelector('.cnt').textContent = ''; return; }
+    const pages = Math.max(1, Math.ceil(idx.length / st.size)); st.p = Math.min(st.p, pages - 1);
+    const sl = idx.slice(st.p * st.size, (st.p + 1) * st.size);
+    out.innerHTML = `<div class="tw"><table><thead><tr><th>#</th>${cols.map(c => `<th data-c="${esc(c)}">${esc(c)}${st.sort === c ? (st.dir > 0 ? ' ▴' : ' ▾') : ''}</th>`).join('')}</tr></thead><tbody>${sl.map(k => `<tr><td class="n">${k + 1}</td>${cols.map(c => { const v = recs[k][c]; return `<td class="${typeof v === 'number' ? 'n' : v && v.ts ? 't' : ''}">${cell(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="pg"><button class="pv" ${st.p ? '' : 'disabled'}>‹ Trước</button>Trang ${st.p + 1} / ${pages}<button class="nx" ${st.p < pages - 1 ? '' : 'disabled'}>Sau ›</button></div>`;
+    body.querySelector('.cnt').textContent = `${fmt(idx.length)} / ${fmt(recs.length)} dòng · ${cols.length} cột`;
+    out.querySelectorAll('th[data-c]').forEach(th => th.onclick = () => { const c = th.dataset.c; st.dir = st.sort === c ? -st.dir : 1; st.sort = c; compute(); paint(); });
+    out.querySelector('.pv').onclick = () => { st.p--; paint(); };
+    out.querySelector('.nx').onclick = () => { st.p++; paint(); };
+  };
+  body.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; paint(); });
+  let t; inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { st.q = inp.value; st.p = 0; compute(); paint(); }, 150); };
+  body.querySelector('.csv').onclick = () => {
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [cols.map(q).join(',')].concat(idx.map(k => cols.map(c => q(plain(recs[k][c]))).join(',')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+    a.download = r.name + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  compute(); paint();
+}
+function welcome() {
+  CUR = null; tree();
+  const top = [...CAT].sort((a, b) => b.records - a.records).slice(0, 12);
+  const total = CAT.reduce((a, r) => a + r.records, 0);
+  $('#main').innerHTML = `<div class="welcome"><h1>🗂️ Khám phá dữ liệu</h1><p>Toàn bộ ${fmt(CAT.length)} bộ dữ liệu JSON trong bản tải xuống (ngoài tin nhắn), đã sửa lỗi mã hoá tiếng Việt — tổng ${fmt(total)} bản ghi. Chọn một bộ ở cột trái để xem dạng bảng (lọc, sắp xếp, tải CSV) hoặc JSON gốc.</p><p>Nhiều nhất:</p></div>
+    <div class="big">${top.map(r => `<a href="#i=${r.i}">${esc(nice(r.name))}<small>${esc(catName(r.category))} · ${fmt(r.records)} bản ghi</small></a>`).join('')}</div>`;
+}
+function route() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const i = p.get('i');
+  if (i == null) return welcome();
+  show(+i);
+}
+addEventListener('hashchange', route);
+})();
+</script>
+</body>
+</html>

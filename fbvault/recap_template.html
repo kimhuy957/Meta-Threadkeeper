@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Năm của bạn — Kho sao lưu Facebook</title>
+<script>try{const t=localStorage.getItem('fbv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface-1:#ffffff; --surface-2:#f1f1ef; --border:#e3e3df;
+  --text-primary:#191919; --text-secondary:#666666; --grid:#ececec;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#8b5cf6; --up:#0a8a4a; --down:#c0392b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2a2a2a;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#a78bfa; --up:#3ccf7f; --down:#ff7b6b;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#2a2a2a;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#a78bfa; --up:#3ccf7f; --down:#ff7b6b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--s1)}
+button{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:5px 11px;cursor:pointer}
+button:hover{background:var(--surface-2)}
+button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.topnav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topnav div{max-width:1320px;margin:auto;padding:8px 32px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.topnav a{color:var(--text-secondary);text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:var(--surface-2);color:var(--text-primary)}
+.topnav a.on{background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border)}
+.topnav .brand{font-weight:650;color:var(--text-primary);margin-right:8px}
+.topnav .sp{flex:1}
+main{max-width:1200px;margin:auto;padding:24px 32px 48px}
+.years{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.cover{border-radius:20px;padding:32px 34px;color:#fff;background:linear-gradient(135deg,#1757ac,#8b5cf6 55%,#f47230);position:relative;overflow:hidden}
+.cover h1{margin:0;font-size:44px;letter-spacing:-.03em;line-height:1.05}
+.cover p{margin:8px 0 0;opacity:.9;max-width:720px;font-size:15px}
+.cover .yr{position:absolute;right:24px;bottom:-30px;font-size:160px;font-weight:800;opacity:.14;letter-spacing:-.05em;line-height:1}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr);margin-top:14px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media (max-width:980px){.c3,.c4{grid-column:span 6}.c6,.c8{grid-column:span 12}}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px 18px;min-width:0}
+.card h3{margin:0 0 8px;font-size:14px}
+.stat .v{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .l{color:var(--text-secondary);font-size:12.5px}
+.stat .d{font-size:12px;margin-top:4px}
+.up{color:var(--up)}.down{color:var(--down)}
+.rank{list-style:none;margin:0;padding:0;counter-reset:r}
+.rank li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);counter-increment:r}
+.rank li::before{content:counter(r);font-weight:700;color:var(--text-secondary);text-align:center}
+.rank li:first-child::before{color:var(--s2);font-size:17px}
+.rank li a,.rank li span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;color:var(--text-primary)}
+.rank li a:hover{color:var(--s1);text-decoration:underline}
+.rank li b{font-variant-numeric:tabular-nums;color:var(--text-secondary);font-weight:600;font-size:12.5px}
+.bars{display:flex;gap:4px;align-items:flex-end;height:140px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font-size:10.5px;color:var(--text-secondary);min-width:0}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--s1);min-height:1px}
+.bars i.pk{background:var(--s2)}
+.fact{font-size:15px;line-height:1.6}
+.fact b{color:var(--s2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{border:1px solid var(--border);border-radius:14px;padding:2px 10px;font-size:12.5px;background:var(--surface-2)}
+.empty{color:var(--text-secondary);padding:40px;text-align:center}
+</style>
+</head>
+<body>
+<nav class="topnav"><div>
+  <span class="brand">📦 Kho Facebook</span>
+  <a href="index.html">Trang chủ</a><a href="dashboard.html">Thống kê</a><a href="viewer.html">Tin nhắn</a><a href="search.html">Tìm kiếm</a><a href="memories.html">Ngày này năm xưa</a><a class="on" href="recap.html">Năm của bạn</a><a href="explorer.html">Khám phá dữ liệu</a>
+  <span class="sp"></span><button id="theme" title="Đổi giao diện sáng/tối">◐</button>
+</div></nav>
+<main>
+  <div class="years" id="years"></div>
+  <div id="app"></div>
+</main>
+<script>const D = /*__DATA__*/null;</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const nf = new Intl.NumberFormat('vi-VN');
+const fmt = n => nf.format(Math.round(n || 0));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d10 = s => s ? s.slice(0, 10).split('-').reverse().join('/') : '—';
+$('#theme').onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('fbv-theme', r.dataset.theme); } catch (e) {}
+};
+if (!D || !D.years.length) { $('#app').innerHTML = '<div class="empty">Chưa có dữ liệu.</div>'; return; }
+const YS = D.years.filter(y => (y.sent || 0) + (y.received || 0) + (y.posts || 0) + (y.friends || 0) > 0);
+const WD = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const V = (id, d) => 'viewer.html#t=' + encodeURIComponent(id) + (d ? '&d=' + d : '');
+
+$('#years').innerHTML = YS.map(y => `<button data-y="${y.year}" aria-pressed="false">${y.year}</button>`).join('');
+$('#years').querySelectorAll('button').forEach(b => b.onclick = () => { location.hash = 'y=' + b.dataset.y; });
+
+const delta = (a, b) => {
+  if (!b) return '';
+  const p = (a - b) / b * 100;
+  if (!isFinite(p)) return '';
+  return `<div class="d ${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p).toFixed(0)}% so với năm trước</div>`;
+};
+const hourName = h => h < 5 ? 'cú đêm 🦉' : h < 11 ? 'người dậy sớm 🌅' : h < 14 ? 'người nhắn giờ trưa 🍜' : h < 18 ? 'dân chiều 🌤️' : h < 22 ? 'người nhắn buổi tối 🌙' : 'cú đêm 🦉';
+
+function paint(year) {
+  const i = YS.findIndex(y => y.year === year);
+  const y = YS[i], p = YS[i - 1] && YS[i - 1].year === year - 1 ? YS[i - 1] : null;
+  document.querySelectorAll('#years button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.y === year));
+  const tot = (y.sent || 0) + (y.received || 0);
+  const top = (y.top_threads || [])[0], topS = (y.top_senders || [])[0];
+  const mmax = Math.max(1, ...(y.months || [0]));
+  const pkM = (y.months || []).indexOf(mmax);
+  const hmax = Math.max(1, ...(y.hours || [0]));
+  const words = y.words || 0;
+  const pages = Math.round(words / 300);
+  $('#app').innerHTML = `
+  <div class="cover"><div class="yr">${year}</div>
+    <h1>Năm ${year} của ${esc(D.owner || 'bạn')}</h1>
+    <p>${tot ? `Bạn đã trao đổi <b>${fmt(tot)}</b> tin nhắn, có mặt trên Messenger <b>${fmt(y.active_days)}</b> ngày.` : 'Năm này gần như không có tin nhắn.'}
+    ${top ? ` Người bạn trò chuyện nhiều nhất: <b>${esc(top.title)}</b>.` : ''}
+    ${y.peak_hour != null && y.sent ? ` Bạn là ${hourName(y.peak_hour)} — giờ nhắn nhiều nhất là ${y.peak_hour}h.` : ''}</p>
+  </div>
+  <div class="grid">
+    ${[
+      ['Tin bạn gửi', y.sent, p && p.sent], ['Tin nhận được', y.received, p && p.received],
+      ['Từ bạn đã gõ', words, p && p.words], ['Phút gọi điện', y.call_minutes, p && p.call_minutes],
+      ['Ngày có nhắn tin', y.active_days, p && p.active_days], ['Cuộc trò chuyện mới', y.new_threads, p && p.new_threads],
+      ['Bạn bè mới', y.friends, p && p.friends], ['Bài viết', y.posts, p && p.posts],
+      ['Bình luận', y.comments, p && p.comments], ['Lượt cảm xúc', y.reactions, p && p.reactions],
+      ['Ảnh/video/tệp gửi qua tin nhắn', y.media, p && p.media], ['Lượt tìm kiếm', y.searches, p && p.searches],
+    ].filter(r => r[1]).map(([l, v, pv]) => `<div class="card stat c3"><div class="v">${fmt(v)}</div><div class="l">${l}</div>${pv != null ? delta(v, pv) : ''}</div>`).join('')}
+
+    ${words ? `<div class="card c12 fact">✍️ ${fmt(words)} từ bạn gõ trong năm ${year} tương đương khoảng <b>${fmt(pages)} trang sách</b>${pages > 250 ? ` — đủ in <b>${Math.max(1, Math.round(pages / 250))} cuốn tiểu thuyết</b>` : ''}.
+      ${y.busiest_day ? ` Ngày sôi nổi nhất là <a href="memories.html#d=${y.busiest_day.day.slice(5)}">${d10(y.busiest_day.day)}</a> với <b>${fmt(y.busiest_day.count)}</b> tin nhắn.` : ''}
+      ${mmax > 1 ? ` Tháng bận rộn nhất: <b>tháng ${pkM + 1}</b>.` : ''}</div>` : ''}
+
+    ${y.top_threads && y.top_threads.length ? `<div class="card c6"><h3>🏆 Top cuộc trò chuyện</h3><ol class="rank">${y.top_threads.map(t => `<li><a href="${V(t.id, year + '-01')}" title="${esc(t.title)}">${esc(t.title)}</a><b>${fmt(t.count)}</b></li>`).join('')}</ol></div>` : ''}
+    ${y.top_senders && y.top_senders.length ? `<div class="card c6"><h3>💌 Người nhắn cho bạn nhiều nhất</h3><ol class="rank">${y.top_senders.map(t => `<li><a href="search.html#q=${encodeURIComponent('@"' + t.name + '"')}&y0=${year}&y1=${year}" title="Tìm tin nhắn của ${esc(t.name)} năm ${year}">${esc(t.name)}</a><b>${fmt(t.count)}</b></li>`).join('')}</ol></div>` : ''}
+
+    ${y.months ? `<div class="card c6"><h3>📅 Tin nhắn theo tháng</h3><div class="bars">${y.months.map((v, m) => `<div title="Tháng ${m + 1}: ${fmt(v)} tin"><i class="${m === pkM ? 'pk' : ''}" style="height:${(v / mmax * 100).toFixed(1)}%"></i>${m + 1}</div>`).join('')}</div></div>` : ''}
+    ${y.hours && y.sent ? `<div class="card c6"><h3>⏰ Bạn nhắn lúc mấy giờ</h3><div class="bars">${y.hours.map((v, h) => `<div title="${h}:00–${h}:59: ${fmt(v)} tin bạn gửi"><i class="${h === y.peak_hour ? 'pk' : ''}" style="height:${(v / hmax * 100).toFixed(1)}%"></i>${h % 3 ? '' : h}</div>`).join('')}</div></div>` : ''}
+
+    ${y.new_friends_sample && y.new_friends_sample.length ? `<div class="card c12"><h3>🤝 Một vài người bạn mới năm ${year}${y.friends > y.new_friends_sample.length ? ` (trong số ${fmt(y.friends)})` : ''}</h3><div class="chips">${y.new_friends_sample.map(n => `<span>${esc(n)}</span>`).join('')}</div></div>` : ''}
+  </div>`;
+}
+function route() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  let y = +p.get('y');
+  if (!YS.some(x => x.year === y)) {
+    const withMsg = YS.filter(x => x.sent);
+    y = (withMsg.length ? withMsg : YS)[(withMsg.length ? withMsg : YS).length - 1].year;
+  }
+  paint(y);
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const cur = +document.querySelector('#years button[aria-pressed="true"]').dataset.y;
+  const i = YS.findIndex(x => x.year === cur) + (e.key === 'ArrowRight' ? 1 : -1);
+  if (YS[i]) location.hash = 'y=' + YS[i].year;
+});
+route();
+})();
+</script>
+</body>
+</html>

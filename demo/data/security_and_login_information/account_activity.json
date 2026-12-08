@@ -1,0 +1,44 @@
+{
+  "account_activity_v2": [
+    {
+      "action": "\u00c4\u0090\u00c4\u0083ng nh\u00e1\u00ba\u00adp",
+      "timestamp": 1704070800,
+      "ip_address": "203.0.113.10",
+      "user_agent": "Mozilla/5.0 (Linux; Android 14) Mobile",
+      "city": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+      "region": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+      "country": "VN",
+      "site_name": "Facebook"
+    },
+    {
+      "action": "\u00c4\u0090\u00c4\u0083ng nh\u00e1\u00ba\u00adp",
+      "timestamp": 1706835600,
+      "ip_address": "203.0.113.11",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64)",
+      "city": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+      "region": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+      "country": "VN",
+      "site_name": "Facebook"
+    },
+    {
+      "action": "\u00c4\u0090\u00c4\u0083ng nh\u00e1\u00ba\u00adp",
+      "timestamp": 1709427600,
+      "ip_address": "203.0.113.12",
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
+      "city": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+      "region": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+      "country": "VN",
+      "site_name": "Facebook"
+    },
+    {
+      "action": "\u00c4\u0090\u00c4\u0083ng nh\u00e1\u00ba\u00adp",
+      "timestamp": 1712192400,
+      "ip_address": "203.0.113.13",
+      "user_agent": "Mozilla/5.0 (Linux; Android 14) Mobile",
+      "city": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+      "region": "H\u00c3\u00a0 N\u00e1\u00bb\u0099i",
+      "country": "VN",
+      "site_name": "Facebook"
+    }
+  ]
+}

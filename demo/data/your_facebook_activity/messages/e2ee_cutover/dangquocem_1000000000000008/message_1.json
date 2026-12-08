@@ -1,0 +1,250 @@
+{
+  "participants": [
+    {
+      "name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em"
+    },
+    {
+      "name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1711413639000,
+      "content": "C\u00c3\u00b3 ai \u00c4\u0091i \u00c4\u0091\u00c3\u00a1 b\u00c3\u00b3ng chi\u00e1\u00bb\u0081u nay kh\u00c3\u00b4ng?",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1710574537000,
+      "content": "Nh\u00e1\u00ba\u00adn \u00c4\u0091\u00c6\u00b0\u00e1\u00bb\u00a3c r\u00e1\u00bb\u0093i, c\u00e1\u00ba\u00a3m \u00c6\u00a1n",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1699182796000,
+      "content": "Tu\u00e1\u00ba\u00a7n sau n\u00e1\u00bb\u0099p b\u00c3\u00a0i r\u00e1\u00bb\u0093i \u00c4\u0091\u00e1\u00ba\u00a5y",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1698916185000,
+      "content": "T\u00e1\u00bb\u0091i nay \u00c4\u0091i c\u00c3\u00a0 ph\u00c3\u00aa kh\u00c3\u00b4ng?",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1698226544000,
+      "content": "Nh\u00e1\u00bb\u009b mua qu\u00c3\u00a0 cho b\u00c3\u00a0 nh\u00c3\u00a9",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1696763168000,
+      "content": "Kh\u00c3\u00b4ng sao, c\u00e1\u00bb\u00a9 t\u00e1\u00bb\u00ab t\u00e1\u00bb\u00ab",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false,
+      "reactions": [
+        {
+          "reaction": "\u00f0\u009f\u0098\u00a2",
+          "actor": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo"
+        }
+      ]
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1693410907000,
+      "content": "Ch\u00c6\u00b0a, hay kh\u00c3\u00b4ng?",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1693253319000,
+      "content": "Ng\u00e1\u00bb\u00a7 ngon nh\u00c3\u00a9",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1689955434000,
+      "content": "Kho\u00e1\u00ba\u00a3ng 7h s\u00c3\u00a1ng",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1689573431000,
+      "content": "B\u00e1\u00ba\u00a1n xem phim m\u00e1\u00bb\u009bi ch\u00c6\u00b0a?",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1688406057000,
+      "content": "Ng\u00e1\u00bb\u00a7 ngon nh\u00c3\u00a9",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1684469642000,
+      "content": "\u00c4\u0090\u00c3\u00a3 g\u00e1\u00bb\u00adi r\u00e1\u00bb\u0093i \u00c4\u0091\u00c3\u00b3, ki\u00e1\u00bb\u0083m tra gi\u00c3\u00bap m\u00c3\u00acnh",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1684215065000,
+      "content": "\u00e1\u00bb\u00aa m\u00c3\u00acnh \u00c4\u0091ang l\u00c3\u00a0m, g\u00e1\u00ba\u00a7n xong r\u00e1\u00bb\u0093i",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false,
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em"
+        }
+      ]
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1682547721000,
+      "content": "S\u00c3\u00a1ng mai g\u00e1\u00bb\u008di m\u00c3\u00acnh d\u00e1\u00ba\u00ady v\u00e1\u00bb\u009bi",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1680903907000,
+      "content": "Kho\u00e1\u00ba\u00a3ng 7h s\u00c3\u00a1ng",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1680457341000,
+      "content": "M\u00c3\u00acnh v\u00e1\u00ba\u00abn \u00e1\u00bb\u0095n, c\u00e1\u00ba\u00a3m \u00c6\u00a1n nh\u00c3\u00a9!",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1679566171000,
+      "content": "Ch\u00c3\u00bac m\u00e1\u00bb\u00abng sinh nh\u00e1\u00ba\u00adt! \u00f0\u009f\u008e\u0082",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1671806198000,
+      "content": "\u00c4\u0090\u00e1\u00bb\u0093ng \u00c3\u00bd \u00f0\u009f\u0091\u008d",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1669694536000,
+      "content": "H\u00e1\u00bb\u008dp l\u00c3\u00bac 9h ph\u00c3\u00b2ng 302",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1669412175000,
+      "content": "M\u00c3\u00b3n ph\u00e1\u00bb\u009f \u00e1\u00bb\u009f \u00c4\u0091\u00c3\u00a2y ngon l\u00e1\u00ba\u00afm",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false,
+      "reactions": [
+        {
+          "reaction": "\u00f0\u009f\u0098\u00ae",
+          "actor": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo"
+        }
+      ]
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1665102207000,
+      "content": "C\u00c3\u00b3 ai \u00c4\u0091i \u00c4\u0091\u00c3\u00a1 b\u00c3\u00b3ng chi\u00e1\u00bb\u0081u nay kh\u00c3\u00b4ng?",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1660596998000,
+      "content": "L\u00e1\u00ba\u00a7n sau m\u00c3\u00acnh l\u00e1\u00ba\u00a1i \u00c4\u0091i \u00c4\u0090\u00c3\u00a0 L\u00e1\u00ba\u00a1t nh\u00c3\u00a9",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1659497573000,
+      "content": "H\u00c3\u00b4m nay tr\u00e1\u00bb\u009di H\u00c3\u00a0 N\u00e1\u00bb\u0099i \u00c4\u0091\u00e1\u00ba\u00b9p qu\u00c3\u00a1",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1657352512000,
+      "content": "\u00e1\u00bb\u00aa m\u00c3\u00acnh \u00c4\u0091ang l\u00c3\u00a0m, g\u00e1\u00ba\u00a7n xong r\u00e1\u00bb\u0093i",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1656410308000,
+      "content": "\u00c4\u0090\u00c3\u00a3 g\u00e1\u00bb\u00adi r\u00e1\u00bb\u0093i \u00c4\u0091\u00c3\u00b3, ki\u00e1\u00bb\u0083m tra gi\u00c3\u00bap m\u00c3\u00acnh",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1655333300000,
+      "content": "C\u00c3\u00b3 ai \u00c4\u0091i \u00c4\u0091\u00c3\u00a1 b\u00c3\u00b3ng chi\u00e1\u00bb\u0081u nay kh\u00c3\u00b4ng?",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1653349049000,
+      "content": "Ng\u00e1\u00bb\u00a7 ngon nh\u00c3\u00a9",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false,
+      "reactions": [
+        {
+          "reaction": "\u00f0\u009f\u0098\u00ae",
+          "actor": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em"
+        }
+      ]
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1650734099000,
+      "content": "\u00c4\u0090\u00e1\u00bb\u0093ng \u00c3\u00bd \u00f0\u009f\u0091\u008d",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+      "timestamp_ms": 1649521675000,
+      "content": "M\u00c3\u00acnh v\u00e1\u00ba\u00abn \u00e1\u00bb\u0095n, c\u00e1\u00ba\u00a3m \u00c6\u00a1n nh\u00c3\u00a9!",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Ng\u00c6\u00b0\u00e1\u00bb\u009di D\u00c3\u00b9ng Demo",
+      "timestamp_ms": 1649084891000,
+      "content": "H\u00e1\u00bb\u008dp l\u00c3\u00bac 9h ph\u00c3\u00b2ng 302",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "\u00c4\u0090\u00e1\u00ba\u00b7ng Qu\u00e1\u00bb\u0091c Em",
+  "is_still_participant": true,
+  "thread_path": "e2ee_cutover/dangquocem_1000000000000008",
+  "magic_words": []
+}

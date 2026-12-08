@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngày này năm xưa — Kho sao lưu Facebook</title>
+<script>try{const t=localStorage.getItem('fbv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface-1:#ffffff; --surface-2:#f1f1ef; --border:#e3e3df;
+  --text-primary:#191919; --text-secondary:#666666;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --me:#dcebfd;
+  --seq0:#f1f5fb; --seq1:#cce3fd; --seq2:#9dc8f7; --seq3:#6aabf1; --seq4:#338ced; --seq5:#1757ac;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --s1:#338ced; --s2:#e76624; --s3:#00a888; --me:#16345c;
+    --seq0:#1e2430; --seq1:#0e3d7e; --seq2:#1757ac; --seq3:#2370cd; --seq4:#338ced; --seq5:#6aabf1;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111; --surface-1:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --s1:#338ced; --s2:#e76624; --s3:#00a888; --me:#16345c;
+  --seq0:#1e2430; --seq1:#0e3d7e; --seq2:#1757ac; --seq3:#2370cd; --seq4:#338ced; --seq5:#6aabf1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--s1)}
+button,select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:5px 11px;cursor:pointer}
+button:hover{background:var(--surface-2)}
+.topnav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topnav div{max-width:1320px;margin:auto;padding:8px 32px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.topnav a{color:var(--text-secondary);text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:var(--surface-2);color:var(--text-primary)}
+.topnav a.on{background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border)}
+.topnav .brand{font-weight:650;color:var(--text-primary);margin-right:8px}
+.topnav .sp{flex:1}
+main{max-width:1320px;margin:auto;padding:24px 32px 48px;display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+.side{position:sticky;top:64px;background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px}
+.side h1{font-size:20px;margin:0 0 4px}
+.side p{color:var(--text-secondary);margin:0 0 12px;font-size:13px}
+.nav{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.nav .cur{flex:1;text-align:center;font-weight:650;font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mon h4{margin:0 0 3px;font-size:11.5px;color:var(--text-secondary);font-weight:600}
+.mon .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.mon .g a{aspect-ratio:1;border-radius:3px;background:var(--seq0);display:block}
+.mon .g a:hover{outline:2px solid var(--text-primary);outline-offset:-1px}
+.mon .g a.on{outline:2px solid var(--s2);outline-offset:-1px}
+.mon .g a.today{box-shadow:inset 0 0 0 2px var(--s3)}
+.scale{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--text-secondary);margin-top:10px}
+.scale i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.content h2{font-size:22px;margin:0 0 2px}
+.content .lead{color:var(--text-secondary);margin:0 0 16px}
+.yr{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.yr .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.yr .hd .ago{font-size:18px;font-weight:700}
+.yr .hd .dt{color:var(--text-secondary)}
+.yr .hd .wd{margin-left:auto;font-size:12.5px;color:var(--text-secondary)}
+.pill{display:inline-block;border-radius:12px;padding:1px 9px;font-size:12px;background:var(--surface-2);margin-right:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chips a{border:1px solid var(--border);border-radius:14px;padding:2px 10px;font-size:12.5px;text-decoration:none;color:var(--text-primary);background:var(--surface-2)}
+.chips a:hover{border-color:var(--s1);color:var(--s1)}
+.chips a b{color:var(--text-secondary);margin-left:4px}
+.q{display:block;text-decoration:none;color:inherit;border-left:3px solid var(--border);padding:4px 10px;margin:6px 0;border-radius:0 8px 8px 0;background:var(--surface-2)}
+.q.me{border-left-color:var(--s1);background:color-mix(in srgb,var(--me) 55%,var(--surface-1))}
+.q:hover{border-left-color:var(--s2)}
+.q small{color:var(--text-secondary);display:block;font-size:11.5px}
+.post{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.post small{color:var(--text-secondary);display:block;white-space:normal}
+.lbl{font-size:12px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
+.empty{color:var(--text-secondary);padding:40px;text-align:center;background:var(--surface-1);border:1px dashed var(--border);border-radius:14px}
+</style>
+</head>
+<body>
+<nav class="topnav"><div>
+  <span class="brand">📦 Kho Facebook</span>
+  <a href="index.html">Trang chủ</a><a href="dashboard.html">Thống kê</a><a href="viewer.html">Tin nhắn</a><a href="search.html">Tìm kiếm</a><a class="on" href="memories.html">Ngày này năm xưa</a><a href="recap.html">Năm của bạn</a><a href="explorer.html">Khám phá dữ liệu</a>
+  <span class="sp"></span><button id="theme" title="Đổi giao diện sáng/tối">◐</button>
+</div></nav>
+<main>
+  <aside class="side">
+    <h1>🕰️ Ngày này năm xưa</h1>
+    <p>Chọn một ngày bất kỳ để xem bạn đã nhắn gì, đăng gì, kết bạn với ai vào đúng ngày đó ở các năm trước. Màu đậm = nhiều năm có kỷ niệm.</p>
+    <div class="nav"><button id="prev" title="Ngày trước (←)">‹</button><div class="cur" id="cur"></div><button id="next" title="Ngày sau (→)">›</button></div>
+    <div class="nav"><button id="today" style="flex:1">Hôm nay</button><button id="rand" style="flex:1" title="Một ngày ngẫu nhiên có nhiều kỷ niệm">🎲 Ngẫu nhiên</button></div>
+    <div class="cal" id="cal"></div>
+    <div class="scale">Ít <i style="background:var(--seq1)"></i><i style="background:var(--seq2)"></i><i style="background:var(--seq3)"></i><i style="background:var(--seq4)"></i><i style="background:var(--seq5)"></i> Nhiều năm có kỷ niệm</div>
+  </aside>
+  <section class="content" id="content"><div class="empty">Đang tải…</div></section>
+</main>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const nf = new Intl.NumberFormat('vi-VN');
+const fmt = n => nf.format(n || 0);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const WD = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const MONTHS = ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'];
+const DIM = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+$('#theme').onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('fbv-theme', r.dataset.theme); } catch (e) {}
+};
+const now = new Date();
+const todayKey = pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+let IDX = {}, CUR = null;
+const ALL = []; for (let m = 0; m < 12; m++) for (let d = 1; d <= DIM[m]; d++) ALL.push(pad(m + 1) + '-' + pad(d));
+
+window.__MI__ = idx => {
+  IDX = idx;
+  const max = Math.max(1, ...Object.values(idx).map(v => v[0]));
+  $('#cal').innerHTML = MONTHS.map((mn, m) => {
+    let cells = '';
+    for (let d = 1; d <= DIM[m]; d++) {
+      const k = pad(m + 1) + '-' + pad(d), v = idx[k];
+      const lvl = v ? 1 + Math.min(4, Math.floor(v[0] / max * 4.999)) : 0;
+      cells += `<a href="#d=${k}" data-k="${k}" class="${k === todayKey ? 'today' : ''}" style="background:var(--seq${lvl})" title="${d}/${m + 1}${v ? ` · ${v[0]} năm · ${fmt(v[1])} tin nhắn${v[2] ? ` · ${v[2]} bài viết` : ''}` : ' · không có'}"></a>`;
+    }
+    return `<div class="mon"><h4>${mn}</h4><div class="g">${cells}</div></div>`;
+  }).join('');
+  route();
+};
+window.__MD__ = (key, years) => { if (key === CUR) paint(key, years); };
+
+const load = src => { const s = document.createElement('script'); s.src = src; s.charset = 'utf-8'; s.onload = () => s.remove(); s.onerror = () => { s.remove(); if (src.includes('/d/')) paint(CUR, []); }; document.head.appendChild(s); };
+load('memories/index.js');
+
+function show(key) {
+  CUR = key;
+  const [m, d] = key.split('-').map(Number);
+  $('#cur').textContent = `${d} ${MONTHS[m - 1].toLowerCase()}`;
+  document.querySelectorAll('#cal a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
+  $('#content').innerHTML = '<div class="empty">Đang tải…</div>';
+  if (IDX[key]) load(`memories/d/${key}.js`); else paint(key, []);
+}
+function paint(key, years) {
+  const [m, d] = key.split('-').map(Number);
+  const nowY = now.getFullYear();
+  const tot = years.reduce((a, y) => a + (y.count || 0), 0);
+  let html = `<h2>Ngày ${d} tháng ${m}</h2><p class="lead">${years.length ? `${years.length} năm có hoạt động · ${fmt(tot)} tin nhắn` : 'Chưa có kỷ niệm nào vào ngày này.'}</p>`;
+  for (const y of years) {
+    const ago = nowY - y.year;
+    const date = new Date(y.day + 'T12:00:00');
+    html += `<div class="yr"><div class="hd"><span class="ago">${ago > 0 ? ago + ' năm trước' : 'Năm nay'}</span><span class="dt">${pad(d)}/${pad(m)}/${y.year}</span>
+      ${y.count ? `<span class="pill">💬 ${fmt(y.count)} tin nhắn</span>` : ''}${y.posts ? `<span class="pill">📝 ${y.posts.length} bài viết</span>` : ''}${y.friends ? `<span class="pill">🤝 ${y.friends.length} bạn mới</span>` : ''}${y.comments ? `<span class="pill">💭 ${y.comments.length}+ bình luận</span>` : ''}
+      <span class="wd">${WD[date.getDay()]}</span></div>`;
+    if (y.threads && y.threads.length) html += `<div class="lbl">Trò chuyện hôm đó</div><div class="chips">${y.threads.map(t => `<a href="viewer.html#t=${encodeURIComponent(t.id)}&d=${y.day}">${esc(t.title)}<b>${fmt(t.count)}</b></a>`).join('')}</div>`;
+    if (y.samples && y.samples.length) html += `<div class="lbl">Trích đoạn</div>` + y.samples.map(s => {
+      const t = new Date(s.ts);
+      return `<a class="q ${s.me ? 'me' : ''}" href="viewer.html#t=${encodeURIComponent(s.id)}&i=${s.i}"><small>${s.me ? 'Bạn' : esc(s.who)} · ${pad(t.getHours())}:${pad(t.getMinutes())}</small>${esc(s.text)}</a>`;
+    }).join('');
+    if (y.posts) html += `<div class="lbl">Bài viết</div>` + y.posts.map(p => `<div class="post"><small>${esc(p.title || 'Bài viết')} · ${p.time.slice(11, 16)}${p.media ? ` · ${p.media} ảnh/video` : ''}</small>${esc(p.text || '')}</div>`).join('');
+    if (y.friends) html += `<div class="lbl">Trở thành bạn bè</div><div class="chips">${y.friends.map(n => `<a href="dashboard.html#list=threads&q=${encodeURIComponent(n)}">${esc(n)}</a>`).join('')}</div>`;
+    if (y.comments) html += `<div class="lbl">Bình luận</div>` + y.comments.map(c => `<div class="post"><small>${esc(c.title)}</small>${esc(c.text)}</div>`).join('');
+    html += '</div>';
+  }
+  $('#content').innerHTML = html;
+}
+function route() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const k = p.get('d');
+  show(k && /^\d\d-\d\d$/.test(k) ? k : todayKey);
+}
+addEventListener('hashchange', route);
+const step = n => { const i = ALL.indexOf(CUR); location.hash = 'd=' + ALL[(i + n + ALL.length) % ALL.length]; };
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
+$('#today').onclick = () => { location.hash = 'd=' + todayKey; };
+$('#rand').onclick = () => {
+  const ks = Object.keys(IDX).filter(k => IDX[k][0] >= 3);
+  const pool = ks.length ? ks : Object.keys(IDX);
+  location.hash = 'd=' + pool[Math.floor(Math.random() * pool.length)];
+};
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+})();
+</script>
+</body>
+</html>

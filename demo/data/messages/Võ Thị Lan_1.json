@@ -1,0 +1,301 @@
+{
+  "participants": [
+    "Người Dùng Demo",
+    "Võ Thị Lan"
+  ],
+  "threadName": "Võ Thị Lan_1",
+  "messages": [
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Chào cậu, dạo này thế nào?",
+      "timestamp": 1707036207000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Hẹn gặp lại!",
+      "timestamp": 1719764592000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Ngủ ngon nhé",
+      "timestamp": 1723773654000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Không sao, cứ từ từ",
+      "timestamp": 1724604287000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Chưa, hay không?",
+      "timestamp": 1725220404000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [
+        {
+          "uri": "./media/3f2a9c1e-0001-4d6b-9a77-demo00000001.png"
+        }
+      ],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "",
+      "timestamp": 1727254686000,
+      "type": "media"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Đã gửi rồi đó, kiểm tra giúp mình",
+      "timestamp": 1727254626000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Khoảng 7h sáng",
+      "timestamp": 1728109044000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Có, về từ 27 Tết",
+      "timestamp": 1728146072000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "https://example.com/bai-viet-demo",
+      "timestamp": 1732394189000,
+      "type": "link"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Tết này về quê không?",
+      "timestamp": 1730750601000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Nhận được rồi, cảm ơn",
+      "timestamp": 1732394129000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Hay lắm, nên xem",
+      "timestamp": 1738568257000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Gửi mình file báo cáo với",
+      "timestamp": 1738893442000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Haha buồn cười thật",
+      "timestamp": 1739092552000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Sáng mai gọi mình dậy với",
+      "timestamp": 1740504129000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Cho mình một suất",
+      "timestamp": 1742309226000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Hẹn gặp lại!",
+      "timestamp": 1744648338000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Họp lúc 9h phòng 302",
+      "timestamp": 1745832371000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Ừ mình đang làm, gần xong rồi",
+      "timestamp": 1746850263000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Chào cậu, dạo này thế nào?",
+      "timestamp": 1749225514000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Hôm nay trời Hà Nội đẹp quá",
+      "timestamp": 1750992645000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Nhớ mang theo ảnh cũ",
+      "timestamp": 1754128994000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Họp lúc 9h phòng 302",
+      "timestamp": 1755024172000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Đã gửi rồi đó, kiểm tra giúp mình",
+      "timestamp": 1758271369000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Có, về từ 27 Tết",
+      "timestamp": 1758367739000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Cảm ơn bạn nhiều ❤️",
+      "timestamp": 1760269395000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Gửi mình file báo cáo với",
+      "timestamp": 1760381193000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Không sao, cứ từ từ",
+      "timestamp": 1760422462000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Người Dùng Demo",
+      "text": "Có ai đi đá bóng chiều nay không?",
+      "timestamp": 1760740493000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Đã gửi rồi đó, kiểm tra giúp mình",
+      "timestamp": 1763787482000,
+      "type": "text"
+    },
+    {
+      "isUnsent": false,
+      "media": [],
+      "reactions": [],
+      "senderName": "Võ Thị Lan",
+      "text": "Cuối tuần này họp lớp nhé",
+      "timestamp": 1763790354000,
+      "type": "text"
+    }
+  ]
+}
